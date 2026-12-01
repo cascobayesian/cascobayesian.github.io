@@ -15,7 +15,7 @@ John D. O'Brien. 2026. "A Bayesian mixture model captures temporal and spatial s
 ![](../files/images/research/maine_pies_7_3_card.jpg){fig-alt="Map of Maine towns, each filled with its mix of seven voting blocs."}
 :::
 ::: {.pcard-body}
-### [Voting blocs in Maine](voting_bloc_slides.html)
+### [Voting blocs in Maine](voting_bloc_explainer)
 
 A non-mathematical introduction: what a voting bloc is, how we find them from referendum returns, and what Maine's seven blocs look like.
 :::
