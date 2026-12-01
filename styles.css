@@ -204,6 +204,7 @@ h2::after { content: ""; display: block; width: 2.5rem; height: 3px; margin-top:
 .viz-track { display: flex; transition: transform .45s ease; }
 .viz-slide { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; }
 /* The cities image has no intrinsic height (contain: size), so it is fitted into the Dutch slide's height. */
+.viz-link { display: contents; }
 .viz-cities { flex: 1; min-height: 0; width: 100%; contain: size; object-fit: contain; display: block; }
 /* One caption per slide, stacked in one cell so the column keeps the taller caption's height. */
 .viz-captions { display: grid; } .viz-captions > * { grid-area: 1 / 1; } .viz-captions .viz-off { visibility: hidden; }

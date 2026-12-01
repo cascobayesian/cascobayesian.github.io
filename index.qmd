@@ -14,6 +14,9 @@ toc: false
     <div class="viz-carousel" aria-roledescription="carousel" aria-label="Voting bloc figures">
     <div class="viz-track">
       <div class="viz-slide" aria-roledescription="slide" aria-label="1 of 2">
+        <a class="viz-link" href="https://cascobayesian.github.io/atlas/cities.html" aria-label="Explore the city atlas"><img class="viz-cities" src="files/images/six_cities.png" alt="Voting bloc maps of Seattle, San Francisco, Los Angeles, Dallas, Atlanta and New York City"></a>
+      </div>
+      <div class="viz-slide" aria-roledescription="slide" aria-label="2 of 2" inert>
         <div class="viz-pair">
           <img src="files/images/netherlands_1971_map.png" alt="Map of Dutch municipalities colored by their 1971 voting bloc">
           <video src="files/images/netherlands_1971_pca.mp4" poster="files/images/netherlands_1971_pca.png" autoplay muted loop playsinline preload="auto" aria-label="The same municipalities placed by how they voted in 1971, rotating in three dimensions"></video>
@@ -28,9 +31,6 @@ toc: false
             <li style="--c:#00D4E9">Large mixed cities</li>
           </ul>
         </div>
-      </div>
-      <div class="viz-slide" aria-roledescription="slide" aria-label="2 of 2" inert>
-        <img class="viz-cities" src="files/images/six_cities.png" alt="Voting bloc maps of Seattle, San Francisco, Los Angeles, Dallas, Atlanta and New York City">
       </div>
     </div>
     <button class="viz-arrow viz-prev" type="button" aria-label="Previous figure">&#8249;</button>
@@ -51,8 +51,8 @@ toc: false
     })();
     </script>
     <div class="viz-captions">
-      <p class="viz-caption">Dutch municipalities in 1971: (left) map of voting blocs, (right) electoral positions of voting blocs. <a href="research/worldwide.html">More on the Netherlands</a></p>
-      <p class="viz-caption viz-off">Map of the voting bloc structure of six US cities using referendum data (2012-2024).</p>
+      <p class="viz-caption">Map of the voting bloc structure of six US cities using referendum data (2012-2024). <a href="https://cascobayesian.github.io/atlas/cities.html">Click to explore further.</a></p>
+      <p class="viz-caption viz-off">Dutch municipalities in 1971: (left) map of voting blocs, (right) electoral positions of voting blocs. <a href="https://cascobayesian.github.io/atlas/">More on the Netherlands</a></p>
     </div>
   </div>
   <div class="hero-text">
