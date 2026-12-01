@@ -51,8 +51,8 @@ toc: false
     })();
     </script>
     <div class="viz-captions">
-      <p class="viz-caption">Map of the voting bloc structure of six US cities using referendum data (2012-2024). <a href="https://cascobayesian.github.io/atlas/cities.html">Click to explore further.</a></p>
-      <p class="viz-caption viz-off">Dutch municipalities in 1971: (left) map of voting blocs, (right) electoral positions of voting blocs. <a href="https://cascobayesian.github.io/atlas/">More on the Netherlands</a></p>
+      <p class="viz-caption">Map of the voting bloc structure of six US cities using referendum data (2012-2024). <a href="https://github.com/cascobayesian/Local.Politics">Code and data on GitHub.</a></p>
+      <p class="viz-caption viz-off">Dutch municipalities in 1971: (left) map of voting blocs, (right) electoral positions of voting blocs. <a href="https://cascobayesian.github.io/atlas/country.html?c=netherlands">More on the Netherlands</a></p>
     </div>
   </div>
   <div class="hero-text">
