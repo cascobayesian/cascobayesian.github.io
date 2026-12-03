@@ -1,0 +1,867 @@
+<meta name="robots" content="noindex, nofollow">
+<title>Rent Registration Portal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: civic form workspace. Dark harbor band on top, a step rail, the form column, and a sticky summary rail
+   (fee + compliance tally) that drops below the form on phones. Paper view reuses the tokens in light only. */
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --sunk:#e8edeb; --line:#d3dbd8; --ink:#16232a; --muted:#5a6a70;
+  --band:#123a44; --band-ink:#e9f1ef; --band-muted:#a9c3c0;
+  --accent:#0d6b66; --accent-ink:#ffffff; --accent-soft:#d9ece9;
+  --ok:#2c7a4b; --ok-soft:#e1f1e6; --warn:#9a6212; --warn-soft:#fbefd9; --bad:#b0281f; --bad-soft:#fbe3e0;
+  --focus:#1d7fd1;
+  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1719; --surface:#162125; --sunk:#1d2a2f; --line:#2c3c42; --ink:#e4ecea; --muted:#93a6a9;
+  --band:#0a2a31; --band-ink:#e4eeec; --band-muted:#8fb0ac;
+  --accent:#3fb3a8; --accent-ink:#06201e; --accent-soft:#163a37;
+  --ok:#5cc489; --ok-soft:#173326; --warn:#e3a547; --warn-soft:#3a2b12; --bad:#f07a6f; --bad-soft:#3d1a17;
+  --focus:#6cb6ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1719; --surface:#162125; --sunk:#1d2a2f; --line:#2c3c42; --ink:#e4ecea; --muted:#93a6a9;
+  --band:#0a2a31; --band-ink:#e4eeec; --band-muted:#8fb0ac;
+  --accent:#3fb3a8; --accent-ink:#06201e; --accent-soft:#163a37;
+  --ok:#5cc489; --ok-soft:#173326; --warn:#e3a547; --warn-soft:#3a2b12; --bad:#f07a6f; --bad-soft:#3d1a17;
+  --focus:#6cb6ff; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.2}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1.02rem;font-weight:700}
+p{margin:0}
+.mono,.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* top band */
+.band{background:var(--band);color:var(--band-ink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.band .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-block:20px 0}
+.brand{display:flex;gap:14px;align-items:center;padding-bottom:16px}
+.mark{width:42px;height:42px;border-radius:50%;border:2px solid var(--band-muted);display:grid;place-items:center;font-weight:800;font-size:.8rem;letter-spacing:.04em;flex:none}
+.brand h1{font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
+.brand p{color:var(--band-muted);font-size:.85rem}
+.tabs{display:flex;gap:4px}
+.tab{appearance:none;border:0;background:transparent;color:var(--band-muted);font:600 .92rem var(--f-body);padding:10px 14px;border-radius:var(--r) var(--r) 0 0;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--ink)}
+.proto{background:var(--warn-soft);color:var(--warn);font-size:.82rem;border-bottom:1px solid var(--line)}
+.proto .wrap{padding-block:8px}
+
+/* stepper */
+.steps{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:22px 0 18px;padding:0;counter-reset:s}
+.steps li{counter-increment:s}
+.steps button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:500 .85rem var(--f-body);padding:6px 12px 6px 8px;border-radius:999px;display:flex;gap:8px;align-items:center;cursor:pointer}
+.steps button::before{content:counter(s);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);font:600 .75rem var(--f-mono)}
+.steps button[aria-current="step"]{border-color:var(--accent);color:var(--ink);font-weight:600}
+.steps button[aria-current="step"]::before{background:var(--accent);color:var(--accent-ink)}
+.steps button.done::before{content:"✓";background:var(--accent-soft);color:var(--accent)}
+.steps button:disabled{cursor:default;opacity:.6}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;padding-bottom:48px}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.lede{color:var(--muted);max-width:68ch}
+
+/* summary rail */
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:flex;flex-direction:column;gap:14px}
+@media (max-width:900px){.rail{position:static}}
+.rail .panel{padding:18px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:.9rem}
+.kv dt{color:var(--muted)} .kv dd{margin:0;text-align:right}
+.total{border-top:1px solid var(--line);padding-top:10px;margin-top:4px;font-weight:700;font-size:1.05rem}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.tally div{border-radius:var(--r);padding:8px 4px}
+.tally b{display:block;font:600 1.3rem var(--f-mono)}
+.tally span{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+.t-ok{background:var(--ok-soft);color:var(--ok)} .t-warn{background:var(--warn-soft);color:var(--warn)} .t-bad{background:var(--bad-soft);color:var(--bad)}
+
+/* forms */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label,.lbl{font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.field .hint{font-size:.78rem;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+  width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:8px 10px;min-width:0}
+input[type=number]{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:2px solid var(--accent-soft);outline-offset:0}
+input[readonly]{background:var(--sunk)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
+.check input{margin-top:4px;flex:none;width:16px;height:16px;accent-color:var(--accent)}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .92rem var(--f-body);padding:9px 16px;border-radius:5px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.small{padding:5px 10px;font-size:.82rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.actions .r{display:flex;gap:10px;flex-wrap:wrap}
+
+/* search */
+.results{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.res{appearance:none;border:0;border-bottom:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;cursor:pointer;font:inherit}
+.res:last-child{border-bottom:0}
+.res:hover,.res.sel{background:var(--accent-soft)}
+.res b{font-weight:600}
+.res .meta{font-size:.8rem;color:var(--muted)}
+.picked{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;background:var(--sunk);border-radius:var(--r);padding:14px}
+.picked div span{display:block;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+/* unit cards */
+.units{display:flex;flex-direction:column;gap:10px}
+.unit{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);border-left:4px solid var(--line)}
+.unit[data-sev="ok"]{border-left-color:var(--ok)} .unit[data-sev="warn"]{border-left-color:var(--warn)} .unit[data-sev="bad"]{border-left-color:var(--bad)}
+.unit > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,.8fr)) auto;gap:10px;align-items:center;padding:12px 14px}
+.unit > summary::-webkit-details-marker{display:none}
+.unit > summary .u-name{font-weight:700;overflow-wrap:anywhere}
+.unit > summary .u-sub{font-size:.78rem;color:var(--muted)}
+@media (max-width:560px){.unit > summary{grid-template-columns:minmax(0,1fr) auto}.unit > summary .sm-hide{display:none}}
+.u-body{padding:4px 14px 16px;display:flex;flex-direction:column;gap:14px;border-top:1px dashed var(--line)}
+.u-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.u-sec{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.todo{background:var(--sunk);color:var(--muted)}
+.pill.ex{background:var(--sunk);color:var(--ink)}
+.issues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.issues li{font-size:.86rem;padding:8px 10px;border-radius:5px;display:grid;grid-template-columns:auto 1fr;gap:8px}
+.issues li::before{font-weight:800;font-family:var(--f-mono)}
+.issues .bad{background:var(--bad-soft)} .issues .bad::before{content:"✕";color:var(--bad)}
+.issues .warn{background:var(--warn-soft)} .issues .warn::before{content:"!";color:var(--warn)}
+.issues .ok{background:var(--ok-soft)} .issues .ok::before{content:"✓";color:var(--ok)}
+.issues .todo{background:var(--sunk)} .issues .todo::before{content:"…";color:var(--muted)}
+.issues .rule{color:var(--muted);font-size:.78rem}
+.hist{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.82rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+td{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td.txt{font-family:var(--f-body)}
+.tool-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.note{background:var(--sunk);border-radius:var(--r);padding:12px 14px;font-size:.88rem}
+.note.warn{background:var(--warn-soft)} .note.bad{background:var(--bad-soft)} .note.ok{background:var(--ok-soft)}
+
+/* payment */
+.paytabs{display:flex;gap:8px;flex-wrap:wrap}
+.paytab{appearance:none;flex:1 1 180px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r);padding:14px;font:600 .95rem var(--f-body);cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center}
+.paytab[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.gpay{appearance:none;width:100%;max-width:340px;height:48px;border-radius:24px;border:1px solid #3c4043;background:#000;color:#fff;font:500 1rem var(--f-body);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.gpay svg{height:20px;width:auto}
+.cardrow{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+@media (max-width:560px){.cardrow{grid-template-columns:1fr 1fr}.cardrow .full{grid-column:1/-1}}
+.brands{display:flex;gap:6px}
+.brands span{font:700 .65rem var(--f-mono);border:1px solid var(--line);border-radius:3px;padding:2px 5px;color:var(--muted)}
+.spinner{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation-duration:3s}}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(5,15,18,.55);display:grid;place-items:center;z-index:50;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet{background:var(--surface);color:var(--ink);border-radius:12px;max-width:380px;width:100%;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.sheet .gp-head{display:flex;justify-content:space-between;align-items:center}
+.gp-card{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:12px}
+.gp-chip{width:40px;height:26px;border-radius:4px;background:linear-gradient(135deg,#1a1f71,#2a62c9);color:#fff;font:700 .6rem var(--f-body);display:grid;place-items:center;flex:none}
+
+/* confirmation + email */
+.conf-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.seal{width:56px;height:56px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;font-size:1.6rem;font-weight:800;flex:none}
+.email{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.email-h{background:var(--sunk);padding:10px 14px;font-size:.82rem;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.email-h span{color:var(--muted)}
+.email-b{padding:16px;font-size:.88rem;white-space:pre-wrap;font-family:var(--f-mono);line-height:1.55;overflow-x:auto}
+
+/* registry view */
+.reg-table{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.reg-table tr.click{cursor:pointer} .reg-table tr.click:hover td{background:var(--accent-soft)}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+
+/* printable paper */
+.paper-scrim{position:fixed;inset:0;z-index:60;background:var(--sunk);overflow:auto;padding-block:max(16px,env(safe-area-inset-top,0px)) 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.paper-bar{max-width:8.5in;margin:0 auto 12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.paper{--p-ink:#111;--p-muted:#555;--p-line:#bbb;background:#fff;color:var(--p-ink);max-width:8.5in;margin:0 auto;padding:.6in .55in;box-shadow:0 2px 14px rgba(0,0,0,.18);font-size:11px;line-height:1.4;color-scheme:light}
+.paper h1{font-size:18px;font-weight:800}
+.paper h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1.5px solid var(--p-ink);padding-bottom:3px;margin:18px 0 8px}
+.paper .p-head{display:flex;justify-content:space-between;gap:16px;border-bottom:3px double var(--p-ink);padding-bottom:10px}
+.paper .p-kv{display:grid;grid-template-columns:150px 1fr 150px 1fr;gap:3px 10px}
+.paper .p-kv span{color:var(--p-muted)}
+.paper table{font-size:9.5px}
+.paper th,.paper td{border-bottom:1px solid var(--p-line);padding:3px 4px;color:var(--p-ink)}
+.paper th{color:var(--p-muted)}
+.paper .p-flag{font-size:9.5px;margin:2px 0}
+.paper .sig{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px}
+.paper .sig div{border-top:1px solid var(--p-ink);padding-top:3px;color:var(--p-muted)}
+.paper .stamp{border:2px solid var(--p-ink);padding:6px 10px;text-align:right;font-family:var(--f-mono);font-size:10px;white-space:nowrap}
+.paper-table{overflow-x:auto}
+@media (max-width:640px){.paper{padding:20px 14px}.paper .p-kv{grid-template-columns:110px 1fr}}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:.9rem;z-index:80;max-width:calc(100% - 32px)}
+
+@media print{
+  body > *:not(.paper-scrim){display:none!important}
+  .paper-scrim{position:static;background:#fff;padding:0}
+  .paper-bar{display:none}
+  .paper{box-shadow:none;max-width:none;padding:0}
+  body::before{display:none}
+}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">RR</div>
+      <div>
+        <h1>Portland Rental Registration</h1>
+        <p>Long-term rental license &amp; rent report · License year 2027 (rents as of Nov 1, 2026)</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" id="tab-file" role="tab" aria-selected="true">File a registration</button>
+      <button class="tab" id="tab-reg" role="tab" aria-selected="false">City registry · LY2027</button>
+    </nav>
+  </div>
+</header>
+<div class="proto"><div class="wrap"><b>Design prototype.</b> Not a City of Portland service. Prior filings are the city's published 2022–2025 rent registry; payments are simulated and accept test cards only; receipt emails are queued in the prototype's outbox, not delivered.</div></div>
+
+<main class="wrap" id="view-file">
+  <ol class="steps" id="steps"></ol>
+  <div class="layout">
+    <section id="stage" class="stack" aria-live="polite"></section>
+    <aside class="rail" id="rail"></aside>
+  </div>
+</main>
+
+<main class="wrap" id="view-reg" hidden>
+  <div class="stack" style="padding-block:22px 48px">
+    <div class="tool-row">
+      <div>
+        <h2>License year 2027 filings</h2>
+        <p class="muted small" id="reg-status">Connecting to the registry…</p>
+      </div>
+    </div>
+    <div class="reg-table" id="reg-table"></div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+"use strict";
+/* ---------- ordinance parameters (City Code Ch. 6 Art. XII; Rent Control FAQ v2025.10.24) ---------- */
+const LY = 2027;                       // license year being filed: rent as of Nov 1, 2026
+const AIP = {2022:.043, 2023:.07, 2024:.02, 2025:.025, 2026:.022};  // allowable increase by calendar year
+const THIS_AIP = AIP[2026];
+const NEW_TEN = .05, CAP = .10, TOL = 1;
+const FEE_PER_UNIT = 35;               // assumed for the prototype
+const EXEMPT = ["Covered by rent control (no exemption)", "Owner-occupied building of 2–4 units",
+  "Publicly rent-controlled or subsidized", "Affiliated with a municipal housing authority",
+  "Hospital, religious or care facility", "Accessory dwelling unit (Ch. 14)", "Dormitory (higher ed. or Portland School)"];
+const CARE = 4;
+const prod = (a,b)=>{let g=1;for(let y=a;y<=b;y++)g*=1+(AIP[y]||0);return g};
+const GROW = prod(2022,2026);                                  // strict ceiling multiplier on base rent
+let NT = 0; for(let j=2022;j<=2026;j++) NT += prod(j+1,2026);  // 5%-of-base step each year, compounded
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => (v === "" || v == null || isNaN(+v)) ? null : +v;
+const usd = (v, d=0) => v == null ? "—" : "$" + (+v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd2 = v => usd(v, 2);
+const pct = v => (v*100).toFixed(1) + "%";
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
+function confId(){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";const r=crypto.getRandomValues(new Uint8Array(6));for(const x of r)s+=a[x%a.length];return "RR27-"+s}
+
+/* ---------- state ---------- */
+const S = {
+  step: 0, maxStep: 0,
+  licenses: null, loadErr: null, query: "", results: [],
+  lic: null,             // selected prior license record, or {isNew:true}
+  prop: {license:"", address:"", parcel:"", declared:""},
+  owner: {name:"", type:"Individual", mail:"", email:"", phone:"", localName:"", localPhone:""},
+  units: [],
+  cert: false, sig: "", explain: "",
+  pay: {method:"gpay", card:"", exp:"", cvc:"", cname:"", zip:"", busy:false, err:""},
+  filing: null,
+};
+const STEPS = ["Property","Owner & contact","Units & rents","Review","Payment","Receipt"];
+
+/* ---------- capabilities ---------- */
+let DB = null, DL = null, USER = null;
+const capsReady = (async () => {
+  if (!window.claude?.use) return;
+  [DB, DL, USER] = await Promise.all([claude.use("db"), claude.use("downloads"), claude.use("user")]);
+  startRegistry();
+  if (S.step === 5) render();
+})();
+
+/* ---------- prior filings ---------- */
+fetch("data/licenses.json").then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { S.licenses = d; d.forEach(x => x._s = (x.l + " " + x.a + " " + x.p).toLowerCase()); if (S.step===0) { search(S.query); renderStage(); } })
+  .catch(e => { S.loadErr = "Prior filings could not be loaded (" + e.message + "). You can still file as a new registration."; renderStage(); });
+
+function search(q){
+  S.query = q; const t = q.trim().toLowerCase();
+  if (!S.licenses || t.length < 2) { S.results = []; return; }
+  const words = t.split(/\s+/);
+  S.results = S.licenses.filter(x => words.every(w => x._s.includes(w))).slice(0, 8);
+}
+
+function lastRec(h){ for (let i=h.length-1;i>=0;i--) if (h[i][3] > 0 || h[i][1] > 0) return h[i]; return h[h.length-1]; }
+const R = r => r && ({y:r[0], base:r[1], prev:r[2], cur:r[3], bank:r[4], dep:r[5], beds:r[6], baths:r[7], ex:r[8]});
+
+function pickLicense(x){
+  S.lic = x;
+  S.prop = {license:x.l, address:x.a, parcel:x.p, declared: x.n || ""};
+  const latest = x.u.filter(u => u[1][u[1].length-1][0] === x.y);
+  S.units = latest.map(([label, h], i) => {
+    const r = R(lastRec(h));
+    return {id:"u"+i, label, beds:r.beds||"", baths:r.baths||"", ex:r.ex, base: r.base>0 ? r.base : "",
+      prev:"", cur:"", a:"", b:"", turnover:false, moveDate:"", c:"", d:"", order:"", bankRem:"", dep: r.dep>0? r.dep : "",
+      hist: h, isNew:false, open:false};
+  });
+  if (!S.units.length) addUnit();
+}
+function newRegistration(){
+  S.lic = {isNew:true}; S.prop = {license:"New", address:"", parcel:"", declared:""}; S.units = []; addUnit();
+}
+function addUnit(){
+  S.units.push({id:"u"+Date.now()+Math.random().toString(36).slice(2,5), label:"", beds:"", baths:"", ex:0, base:"", prev:"", cur:"",
+    a:"", b:"", turnover:false, moveDate:"", c:"", d:"", order:"", bankRem:"", dep:"", hist:[], isNew:true, open:true});
+}
+
+/* ---------- compliance check for one unit ---------- */
+function check(u){
+  const out = [], add = (sev, msg, rule="") => out.push({sev, msg, rule});
+  const B=num(u.base), P=num(u.prev), C=num(u.cur), A=num(u.a)||0, Bn=num(u.b)||0, Cb=num(u.c)||0, D=num(u.d)||0, dep=num(u.dep), bank=num(u.bankRem);
+  const rec = u.hist.length ? R(lastRec(u.hist)) : null;
+  const ex = +u.ex;
+  if (!String(u.label).trim()) add("todo", "Enter a unit number or name.");
+  if (ex !== 0) {
+    if (rec && rec.ex === 0) add("warn", `You now claim an exemption ("${EXEMPT[ex]}"), but this unit was covered by rent control in your ${rec.y} filing. The Housing Safety Office will ask for documentation.`, "§6-231");
+    if (C == null) add("todo", "Enter the current rent (exempt units still report it).");
+    if (C != null && dep != null && ex !== CARE && dep > C + TOL) add("bad", `Security deposit ${usd(dep)} is more than one month's rent (${usd(C)}).`, "§6-223.2");
+    if (!out.some(o => o.sev !== "todo")) add("ok", `Exempt: ${EXEMPT[ex]}. Rent-increase limits don't apply; the deposit limit does.`);
+    return out;
+  }
+  if (P == null) add("todo", "Enter the rent on Nov 1, 2025 (the current rent on your 2026 registration).");
+  if (C == null) add("todo", "Enter the rent on Nov 1, 2026.");
+  if (B == null) add("warn", "No base rent on file. Base rent is the rent charged on June 1, 2020 (or the first rent for later tenancies); the ceiling can't be checked without it.", "§6-232");
+  if (rec && rec.base > 0 && B != null && Math.abs(B - rec.base) > TOL)
+    add("warn", `Base rent ${usd(B)} differs from the ${usd(rec.base)} on your ${rec.y} filing. Base rent resets only after 60 months off the market, a Board-approved renovation, or a unit consolidation.`, "§6-232");
+  if (P != null && C != null) {
+    const inc = C - P;
+    if (D > 0 && !String(u.order).trim()) add("bad", "A Rent Board increase (d) needs the Board's order number.", "§6-235");
+    if (Bn > 0 && !u.turnover) add("bad", "The new-tenancy increase (b) is allowed only after the previous tenant moved out voluntarily. Check the box and give the move-out date, or set (b) to 0.", "§6-234(b)");
+    if (B != null && Bn > NEW_TEN*B + TOL) add("bad", `(b) ${usd2(Bn)} is more than 5% of base rent (${usd2(NEW_TEN*B)}).`, "§6-234(b)");
+    if (A > THIS_AIP*P + TOL) add("bad", `(a) ${usd2(A)} is more than the 2026 allowable increase of ${pct(THIS_AIP)} × ${usd(P)} = ${usd2(THIS_AIP*P)}.`, "§6-234(a)");
+    if (Cb > 0 && rec && Cb > rec.bank + AIP[2025]*rec.cur + TOL)
+      add("warn", `Banked rent used (${usd2(Cb)}) is more than the bank on file (${usd2(rec.bank)} at Nov ${rec.y-1}) plus what 2025 could have added (${usd2(AIP[2025]*rec.cur)}).`, "§6-234(c)");
+    const allowed = THIS_AIP*P + (u.turnover && B!=null ? NEW_TEN*B : 0) + Cb + D;
+    if (D === 0 && inc > CAP*P + TOL)
+      add("bad", `Rent rose ${usd2(inc)} (${pct(inc/P)}). No increase may exceed 10% in a year (${usd2(CAP*P)}); bank the rest.`, "§6-234(c)");
+    else if (inc > allowed + TOL)
+      add("bad", `Rent rose ${usd2(inc)}, more than (a)–(d) allow: ${usd2(allowed)}.`, "§6-234");
+    if (inc > TOL && Math.abs(A+Bn+Cb+D - inc) > TOL)
+      add("warn", `(a)+(b)+(c)+(d) = ${usd2(A+Bn+Cb+D)}, but rent rose ${usd2(inc)}. Report the increase you took, not the full entitlement; put unused entitlement in banked rent.`);
+    if (inc < -TOL) add("ok", `Rent went down by ${usd2(-inc)}.`);
+    if (B != null) {
+      const strict = B*GROW + D, generous = strict + NEW_TEN*B*NT;
+      if (C > generous + TOL) add("bad", `Rent ${usd(C)} is above the most base rent ${usd(B)} could have grown to by Nov 2026 (${usd(generous)}, assuming a voluntary turnover every year).`, "§6-235.1");
+      else if (C > strict + TOL) add("warn", `Rent is above ${usd(strict)}, base rent plus every allowable increase since 2022. It is legal only if new-tenancy increases followed voluntary move-outs. Keep those records.`, "§6-235.1");
+      if (bank != null && bank > 0 && C + bank > generous + TOL) add("warn", `Rent plus banked rent remaining (${usd(C+bank)}) is more than the ordinance could have produced (${usd(generous)}). Check the bank.`, "§6-234(c)");
+    }
+    if (rec && rec.cur >= 100) {
+      const g = prod(rec.y, 2025), yrs = 2026 - rec.y;
+      const strictPrev = rec.cur*g + rec.bank, genPrev = strictPrev + (B!=null ? NEW_TEN*B*yrs : 0);
+      if (P > genPrev + TOL) add("bad", `Your Nov 2025 rent (${usd(P)}) is more than the ${usd(rec.cur)} on your ${rec.y} filing could have grown to (${usd(genPrev)}).`, "§6-234");
+      else if (P > strictPrev + TOL) add("warn", `Your Nov 2025 rent (${usd(P)}) is above ${usd(strictPrev)}, the ${rec.y} rent plus allowable increases and bank. That needs a voluntary move-out in 2025.`, "§6-234(b)");
+    }
+  }
+  if (C != null && dep != null && dep > C + TOL) add("bad", `Security deposit ${usd(dep)} is more than one month's rent (${usd(C)}).`, "§6-223.2");
+  if (!out.length) add("ok", `Increase is within the ${pct(THIS_AIP)} allowable increase and the §6-235.1 ceiling.`);
+  return out;
+}
+const sevOf = list => list.some(i=>i.sev==="bad") ? "bad" : list.some(i=>i.sev==="todo") ? "todo" : list.some(i=>i.sev==="warn") ? "warn" : "ok";
+const SEV_LABEL = {ok:"In compliance", warn:"Needs a note", bad:"Out of compliance", todo:"Incomplete"};
+function tally(){ const t={ok:0,warn:0,bad:0,todo:0}; S.units.forEach(u=>t[sevOf(check(u))]++); return t; }
+
+/* ---------- rendering ---------- */
+function render(){ renderSteps(); renderStage(); renderRail(); }
+function renderSteps(){
+  $("#steps").innerHTML = STEPS.map((s,i)=>`<li><button data-go="${i}" ${i===S.step?'aria-current="step"':''} class="${i<S.step?'done':''}" ${(i>S.maxStep || S.step===5 || (i===5&&!S.filing))?'disabled':''}>${esc(s)}</button></li>`).join("");
+}
+function go(i){ if (S.step===5) return; S.step = i; S.maxStep = Math.max(S.maxStep, i); render(); window.scrollTo({top:0}); }
+
+function renderRail(){
+  const n = S.units.length, t = tally(), fee = n*FEE_PER_UNIT;
+  $("#rail").innerHTML = `
+  <div class="panel stack" style="gap:10px">
+    <h3>This filing</h3>
+    <dl class="kv">
+      <dt>License</dt><dd class="mono">${esc(S.prop.license || "—")}</dd>
+      <dt>Property</dt><dd>${esc(S.prop.address || "—")}</dd>
+      <dt>Units</dt><dd class="num">${n}</dd>
+      <dt>Fee per unit</dt><dd class="num">${usd2(FEE_PER_UNIT)}</dd>
+    </dl>
+    <dl class="kv total"><dt>Registration fee</dt><dd class="num">${usd2(fee)}</dd></dl>
+  </div>
+  <div class="panel stack" style="gap:10px">
+    <h3>Rent check</h3>
+    <div class="tally">
+      <div class="t-ok"><b>${t.ok}</b><span>OK</span></div>
+      <div class="t-warn"><b>${t.warn}</b><span>Note</span></div>
+      <div class="t-bad"><b>${t.bad}</b><span>Over</span></div>
+    </div>
+    <p class="small muted">${t.todo ? t.todo + " unit" + (t.todo>1?"s":"") + " still need figures. " : ""}Checked against your prior filings, the ${pct(THIS_AIP)} 2026 allowable increase, the 10% cap and the base-rent ceiling.</p>
+  </div>`;
+}
+
+function renderStage(){
+  const st = $("#stage");
+  if (S.step===0) st.innerHTML = viewProperty();
+  if (S.step===1) st.innerHTML = viewOwner();
+  if (S.step===2) st.innerHTML = viewUnits();
+  if (S.step===3) st.innerHTML = viewReview();
+  if (S.step===4) st.innerHTML = viewPay();
+  if (S.step===5) st.innerHTML = viewDone();
+}
+
+function viewProperty(){
+  const res = S.results.map((x,i)=>`<button class="res ${S.lic===x?'sel':''}" data-pick="${i}">
+      <b>${esc(x.a)}</b><span class="mono small">${esc(x.l)}</span>
+      <span class="meta">Parcel ${esc(x.p)} · ${x.u.filter(u=>u[1][u[1].length-1][0]===x.y).length} units on file</span><span class="meta">last filed ${x.y}</span></button>`).join("");
+  const picked = S.lic ? (S.lic.isNew ? `<div class="note">New registration. You'll enter every unit by hand; the rent check uses the ordinance limits only, since there are no prior filings to compare with.</div>
+     <div class="grid">
+       ${fld("prop.address","Property address","text",S.prop.address)}
+       ${fld("prop.parcel","Parcel ID (CBL)","text",S.prop.parcel,"e.g. 051 A002001")}
+     </div>` :
+     `<div class="picked">
+        <div><span>License</span><b class="mono">${esc(S.prop.license)}</b></div>
+        <div><span>Address</span><b>${esc(S.prop.address)}</b></div>
+        <div><span>Parcel</span><b class="mono">${esc(S.prop.parcel)}</b></div>
+        <div><span>Last filed</span><b>License year ${S.lic.y}</b></div>
+      </div>
+      <p class="small muted">Your units and earlier rents will be filled in from the city's registry. Units whose labels changed between years show the history filed under the current label.</p>`) : "";
+  return `<div class="panel stack">
+    <div class="stack" style="gap:6px"><h2>Find your property</h2>
+      <p class="lede">Search by license number, street address or parcel ID. We'll load the units and rents you reported in earlier years so this year's rents can be checked against them.</p></div>
+    <div class="field"><label for="q">License #, address or parcel</label>
+      <input id="q" type="text" autocomplete="off" placeholder="e.g. 66 Exeter St or 20160003" value="${esc(S.query)}"></div>
+    ${S.loadErr ? `<div class="note warn">${esc(S.loadErr)}</div>` : !S.licenses ? `<p class="small muted">Loading 5,756 licenses from the 2022–2025 registry…</p>` : ""}
+    ${res ? `<div class="results">${res}</div>` : (S.query.trim().length>=2 && S.licenses ? `<p class="small muted">No license matches “${esc(S.query)}”.</p>` : "")}
+    <div><button class="btn small" id="newreg">Register a property not listed here</button></div>
+    ${picked}
+    <div class="actions"><span></span><div class="r"><button class="btn primary" data-next ${S.lic?'':'disabled'}>Continue to owner details</button></div></div>
+  </div>`;
+}
+function fld(key,label,type,val,hint="",extra=""){
+  const id = key.replace(/\./g,"-");
+  return `<div class="field"><label for="${id}">${esc(label)}</label><input id="${id}" data-k="${key}" type="${type}" value="${esc(val)}" ${extra}>${hint?`<span class="hint">${esc(hint)}</span>`:""}</div>`;
+}
+function viewOwner(){
+  const o = S.owner;
+  return `<div class="panel stack">
+    <div class="stack" style="gap:6px"><h2>Owner and contact</h2>
+    <p class="lede">The owner of record receives the license. The receipt goes to the email below. Owners who live outside Cumberland County list a local contact who can respond to an emergency.</p></div>
+    <div class="grid">
+      ${fld("owner.name","Owner of record","text",o.name,"Person or entity as on the deed")}
+      <div class="field"><label for="owner-type">Owner type</label><select id="owner-type" data-k="owner.type">${["Individual","LLC","Corporation","Trust","Partnership","Nonprofit"].map(t=>`<option ${t===o.type?"selected":""}>${t}</option>`).join("")}</select></div>
+    </div>
+    ${fld("owner.mail","Mailing address","text",o.mail)}
+    <div class="grid">
+      ${fld("owner.email","Email for receipt","email",o.email,"","autocomplete=\"email\"")}
+      ${fld("owner.phone","Phone","tel",o.phone)}
+    </div>
+    <div class="grid">
+      ${fld("owner.localName","Local contact (if owner is out of area)","text",o.localName)}
+      ${fld("owner.localPhone","Local contact phone","tel",o.localPhone)}
+    </div>
+    <div class="actions"><button class="btn" data-back>Back</button><div class="r"><button class="btn primary" data-next>Continue to units</button></div></div>
+  </div>`;
+}
+
+function unitSummary(u){
+  const list = check(u), sev = sevOf(list);
+  const C = num(u.cur), P = num(u.prev);
+  return {list, sev, html: `
+    <div><div class="u-name">${esc(u.label || "New unit")}</div><div class="u-sub">${u.beds?esc(u.beds)+" bd":""}${u.baths?" · "+esc(u.baths)+" ba":""}${+u.ex? " · exempt" : ""}</div></div>
+    <div class="sm-hide"><div class="u-sub">Nov 2025</div><div class="num">${usd(P)}</div></div>
+    <div class="sm-hide"><div class="u-sub">Nov 2026</div><div class="num">${usd(C)}${P&&C&&+u.ex===0?` <span class="u-sub">${C>=P?"+":""}${pct((C-P)/P)}</span>`:""}</div></div>
+    <span class="pill ${sev}">${SEV_LABEL[sev]}</span>`};
+}
+function issuesHtml(list){ return `<ul class="issues">${list.map(i=>`<li class="${i.sev}"><span>${esc(i.msg)}${i.rule?` <span class="rule">${esc(i.rule)}</span>`:""}</span></li>`).join("")}</ul>`; }
+function histHtml(u){
+  if (!u.hist.length) return `<p class="small muted">No earlier filings under this unit label.</p>`;
+  return `<div class="hist"><table><thead><tr><th>License year</th><th>Base</th><th>Previous</th><th>Current</th><th>Bank left</th><th>Deposit</th><th>Status</th></tr></thead><tbody>
+  ${u.hist.map(r=>{const x=R(r);return `<tr><td>${x.y} <span class="muted">(Nov ${x.y-1})</span></td><td>${usd(x.base||null)}</td><td>${usd(x.prev||null)}</td><td>${usd(x.cur||null)}</td><td>${usd(x.bank||null)}</td><td>${usd(x.dep||null)}</td><td class="txt">${x.ex?"exempt":"covered"}</td></tr>`}).join("")}
+  </tbody></table></div>`;
+}
+function unitCard(u, i){
+  const s = unitSummary(u), k = f => `units.${i}.${f}`;
+  const uf = (f,label,type="number",hint="",extra="") => `<div class="field"><label for="${u.id}-${f}">${label}</label><input id="${u.id}-${f}" data-k="${k(f)}" type="${type}" ${type==="number"?'step="0.01" min="0" inputmode="decimal"':''} value="${esc(u[f])}" ${extra}>${hint?`<span class="hint">${hint}</span>`:""}</div>`;
+  const rec = u.hist.length ? R(lastRec(u.hist)) : null;
+  const P = num(u.prev);
+  return `<details class="unit" data-sev="${s.sev}" data-u="${i}" ${u.open?"open":""}>
+    <summary id="${u.id}-sum">${s.html}</summary>
+    <div class="u-body">
+      <div class="u-sec">Unit</div>
+      <div class="u-grid">
+        ${uf("label","Unit # / name","text")}
+        ${uf("beds","Bedrooms")}
+        ${uf("baths","Bathrooms")}
+        <div class="field" style="grid-column:1/-1;min-width:0"><label for="${u.id}-ex">Exemption</label><select id="${u.id}-ex" data-k="${k("ex")}">${EXEMPT.map((e,j)=>`<option value="${j}" ${+u.ex===j?"selected":""}>${esc(e)}</option>`).join("")}</select></div>
+      </div>
+      <div class="u-sec">Rent</div>
+      <div class="u-grid">
+        ${uf("base","Base rent","number", rec&&rec.base?`On file: ${usd(rec.base)}`:"June 1, 2020 rent")}
+        ${uf("prev","Rent Nov 1, 2025","number", rec&&rec.cur?`On file for Nov ${rec.y-1}: ${usd(rec.cur)}`:"From your 2026 registration")}
+        ${uf("cur","Rent Nov 1, 2026","number", P?`2.2% would be ${usd2(P*(1+THIS_AIP))}`:"")}
+        ${uf("dep","Security deposit","number","At most one month's rent")}
+      </div>
+      <div class="u-sec">How the 2026 increase was calculated</div>
+      <div class="u-grid">
+        ${uf("a","(a) Allowable increase","number", P?`Max ${usd2(THIS_AIP*P)} (${pct(THIS_AIP)})`:`${pct(THIS_AIP)} of Nov 2025 rent`)}
+        ${uf("b","(b) New tenancy","number", num(u.base)?`Max ${usd2(NEW_TEN*num(u.base))} (5% of base)`:"5% of base rent")}
+        ${uf("c","(c) Banked rent used","number", rec?`Bank on file: ${usd2(rec.bank)}`:"")}
+        ${uf("d","(d) Rent Board increase","number")}
+        ${uf("order","Rent Board order #","text")}
+        ${uf("bankRem","Banked rent remaining","number","Unused entitlement carried forward")}
+      </div>
+      <label class="check"><input type="checkbox" id="${u.id}-turnover" data-k="${k("turnover")}" ${u.turnover?"checked":""}><span>The previous tenant moved out voluntarily in 2026 (required for a new-tenancy increase)</span></label>
+      ${u.turnover?`<div class="u-grid">${uf("moveDate","Move-out date","date")}</div>`:""}
+      <div id="${u.id}-iss">${issuesHtml(s.list)}</div>
+      <details><summary class="small" style="cursor:pointer;color:var(--accent);font-weight:600">Filing history for this unit</summary>${histHtml(u)}</details>
+      <div><button class="btn small" data-del="${i}">Remove unit</button></div>
+    </div>
+  </details>`;
+}
+function viewUnits(){
+  return `<div class="panel stack">
+    <div class="stack" style="gap:6px"><h2>Units and rents</h2>
+      <p class="lede">Report every dwelling unit on the license. Each unit is checked as you type against its earlier filings and the ordinance. Units marked out of compliance can still be filed, with an explanation; the city will follow up.</p></div>
+    <div class="note small">License year 2027 reports rent as of <b>November 1, 2026</b>. The allowable increase for 2026 is <b>${pct(THIS_AIP)}</b>. Base-rent ceiling for Nov 2026: base × ${GROW.toFixed(4)} (AIP 2022–2026 compounded), or up to base × ${(GROW+NEW_TEN*NT).toFixed(4)} with a voluntary turnover every year.</div>
+    <div class="tool-row">
+      <div class="r" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small" id="expand">Expand all</button>
+        <button class="btn small" id="collapse">Collapse all</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small" id="sample" title="Fills blank rents with example figures for a demonstration">Demo: fill sample rents</button>
+        <button class="btn small" id="addunit">Add a unit</button>
+      </div>
+    </div>
+    <div class="units" id="units">${S.units.map(unitCard).join("")}</div>
+    <div class="actions"><button class="btn" data-back>Back</button><div class="r"><button class="btn primary" data-next>Review filing</button></div></div>
+  </div>`;
+}
+function viewReview(){
+  const t = tally(), rows = S.units.map(u=>{const l=check(u),s=sevOf(l);return {u,l,s}});
+  const bad = rows.filter(r=>r.s==="bad"), todo = rows.filter(r=>r.s==="todo");
+  const missingOwner = !S.owner.name.trim() || !/^\S+@\S+\.\S+$/.test(S.owner.email.trim());
+  const missingProp = !S.prop.address.trim();
+  const ready = !todo.length && !missingOwner && !missingProp && S.units.length && S.cert && S.sig.trim().length>2 && (!bad.length || S.explain.trim().length>10);
+  return `<div class="panel stack">
+    <div class="stack" style="gap:6px"><h2>Review and certify</h2>
+      <p class="lede">Check the summary below. Once you pay, the filing is added to the city's license year 2027 registry and a receipt is emailed to you.</p></div>
+    ${missingProp?`<div class="note bad">Add the property address on step 1.</div>`:""}
+    ${missingOwner?`<div class="note bad">Add the owner's name and a valid email on step 2.</div>`:""}
+    ${todo.length?`<div class="note bad">${todo.length} unit${todo.length>1?"s are":" is"} missing figures: ${todo.map(r=>esc(r.u.label||"new unit")).join(", ")}. Finish them on step 3.</div>`:""}
+    <div class="hist"><table><thead><tr><th>Unit</th><th>Nov 2025</th><th>Nov 2026</th><th>Change</th><th>Deposit</th><th>Check</th></tr></thead><tbody>
+      ${rows.map(({u,s})=>{const P=num(u.prev),C=num(u.cur);return `<tr><td class="txt">${esc(u.label||"—")}${+u.ex?' <span class="pill ex">exempt</span>':''}</td><td>${usd(P)}</td><td>${usd(C)}</td><td>${P&&C?(C>=P?"+":"")+pct((C-P)/P):"—"}</td><td>${usd(num(u.dep))}</td><td class="txt"><span class="pill ${s}">${SEV_LABEL[s]}</span></td></tr>`}).join("")}
+    </tbody></table></div>
+    ${bad.length?`<div class="note bad stack" style="gap:8px"><b>${bad.length} unit${bad.length>1?"s":""} out of compliance</b>
+       ${bad.map(r=>`<div><b>${esc(r.u.label)}</b>${issuesHtml(r.l.filter(i=>i.sev==="bad"))}</div>`).join("")}
+       <div class="field"><label for="explain">Explanation (required). The Housing Safety Office reviews these filings.</label><textarea id="explain" data-k="explain" rows="3">${esc(S.explain)}</textarea></div></div>`
+     : t.warn ? `<div class="note warn">${t.warn} unit${t.warn>1?"s":""} need${t.warn>1?"":"s"} a note on file (see step 3). You can file now; keep records of turnovers and banked rent.</div>`
+     : `<div class="note ok">Every covered unit is within the allowable increase and the base-rent ceiling.</div>`}
+    <label class="check"><input type="checkbox" id="cert" data-k="cert" ${S.cert?"checked":""}><span>I certify that the information in this registration is true and complete, and that I gave each tenant the notices the rent stabilization ordinance requires.</span></label>
+    ${fld("sig","Type your full name to sign","text",S.sig)}
+    <div class="actions"><button class="btn" data-back>Back</button><div class="r"><button class="btn primary" data-next ${ready?"":"disabled"}>Continue to payment · ${usd2(S.units.length*FEE_PER_UNIT)}</button></div></div>
+  </div>`;
+}
+const GPAY_SVG = `<svg viewBox="0 0 41 17" aria-hidden="true"><path fill="#fff" d="M19.5 8.3v4.9h-1.6V1.1h4.1c1 0 1.9.3 2.6 1 .7.6 1.1 1.5 1.1 2.4 0 1-.4 1.8-1.1 2.5-.7.6-1.6 1-2.6 1h-2.5zm0-5.7v4.2h2.6c.6 0 1.1-.2 1.5-.6.8-.8.8-2.1 0-2.9-.4-.4-.9-.7-1.5-.7h-2.6zm9.9 2c1.2 0 2.1.3 2.8 1 .7.6 1 1.5 1 2.6v5.1h-1.5v-1.1h-.1c-.7 1-1.5 1.4-2.6 1.4-.9 0-1.7-.3-2.3-.8-.6-.5-.9-1.2-.9-1.9 0-.8.3-1.5.9-2 .6-.5 1.4-.7 2.4-.7.9 0 1.6.2 2.1.5v-.4c0-.5-.2-1-.6-1.3-.4-.4-.9-.6-1.4-.6-.8 0-1.5.4-1.9 1l-1.4-.9c.7-1.2 1.9-1.6 3.5-1.6zm-2.1 6.2c0 .4.2.7.5 1 .3.2.7.4 1.1.4.6 0 1.2-.2 1.6-.7.5-.4.7-1 .7-1.5-.5-.4-1.2-.6-2-.6-.6 0-1.1.1-1.5.4-.3.3-.4.6-.4 1zM41 4.9l-5.2 12h-1.6l1.9-4.2-3.4-7.8h1.7l2.5 6h.1l2.4-6H41z"/><path fill="#4285F4" d="M13.2 7.2c0-.5 0-.9-.1-1.4H6.7v2.6h3.7c-.2.8-.6 1.6-1.4 2.1v1.7h2.2c1.3-1.2 2-2.9 2-5z"/><path fill="#34A853" d="M6.7 13.8c1.8 0 3.4-.6 4.5-1.6L9 10.5c-.6.4-1.4.7-2.3.7-1.8 0-3.3-1.2-3.8-2.8H.6v1.7c1.2 2.3 3.5 3.7 6.1 3.7z"/><path fill="#FBBC04" d="M2.9 8.4c-.3-.8-.3-1.7 0-2.6V4.1H.6c-1 1.9-1 4.1 0 6l2.3-1.7z"/><path fill="#EA4335" d="M6.7 3c1 0 1.9.4 2.7 1.1l2-2C10.1.8 8.4.2 6.7.2 4.1.2 1.8 1.7.6 4l2.3 1.8C3.4 4.2 4.9 3 6.7 3z"/></svg>`;
+function viewPay(){
+  const p = S.pay, fee = S.units.length*FEE_PER_UNIT;
+  return `<div class="panel stack">
+    <div class="stack" style="gap:6px"><h2>Pay the registration fee</h2>
+      <p class="lede">${S.units.length} unit${S.units.length>1?"s":""} × ${usd2(FEE_PER_UNIT)} = <b class="num">${usd2(fee)}</b>. Payment is simulated in this prototype; no money moves and no card details are stored.</p></div>
+    <div class="paytabs" role="group" aria-label="Payment method">
+      <button class="paytab" data-pm="gpay" aria-pressed="${p.method==="gpay"}">${GPAY_SVG.replace('<svg','<svg style="height:18px;background:#000;border-radius:3px;padding:2px 4px"')} Google Pay</button>
+      <button class="paytab" data-pm="card" aria-pressed="${p.method==="card"}">Credit or debit card <span class="brands" style="margin-left:auto"><span>VISA</span><span>MC</span><span>AMEX</span></span></button>
+    </div>
+    ${p.method==="gpay" ? `<div class="stack" style="gap:10px">
+        <button class="gpay" id="gpay" ${p.busy?"disabled":""}>${p.busy?'<span class="spinner"></span> Processing':`Pay with ${GPAY_SVG}`}</button>
+        <p class="small muted">Opens a simulated Google Pay sheet with a test card.</p></div>`
+     : `<form id="cardform" class="stack" style="gap:12px" novalidate>
+        <div class="note small">Test cards only: <span class="mono">4242 4242 4242 4242</span> (Visa), <span class="mono">5555 5555 5555 4444</span> (Mastercard) or <span class="mono">3782 822463 10005</span> (Amex), any future date, any CVC. Please don't enter a real card.</div>
+        ${fld("pay.cname","Name on card","text",p.cname,"","autocomplete=\"off\"")}
+        <div class="cardrow">
+          <div class="field full"><label for="pay-card">Card number</label><input id="pay-card" data-k="pay.card" type="text" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" value="${esc(p.card)}"></div>
+          ${fld("pay.exp","Expiry (MM/YY)","text",p.exp,"","inputmode=\"numeric\" autocomplete=\"off\" placeholder=\"12/28\"")}
+          ${fld("pay.cvc","CVC","text",p.cvc,"","inputmode=\"numeric\" autocomplete=\"off\" placeholder=\"123\"")}
+        </div>
+        ${fld("pay.zip","Billing ZIP","text",p.zip,"","inputmode=\"numeric\" autocomplete=\"off\"")}
+        ${p.err?`<div class="note bad">${esc(p.err)}</div>`:""}
+        <div><button class="btn primary" type="submit" ${p.busy?"disabled":""}>${p.busy?'<span class="spinner"></span> Processing':`Pay ${usd2(fee)}`}</button></div>
+      </form>`}
+    <div class="actions"><button class="btn" data-back ${p.busy?"disabled":""}>Back</button><span></span></div>
+  </div>`;
+}
+function viewDone(){
+  const f = S.filing; if (!f) return "";
+  return `<div class="panel stack">
+    <div class="conf-head"><div class="seal" aria-hidden="true">✓</div>
+      <div><h2>Registration filed</h2><p class="muted">Confirmation <b class="mono">${esc(f.id)}</b> · ${esc(new Date(f.submittedAt).toLocaleString())}</p></div></div>
+    <div class="note ${f.saved?"ok":"warn"}">${f.saved ? `Added to the city's license year 2027 registry (${f.units.length} unit records). See the <b>City registry</b> tab.` : esc(f.saveNote)}</div>
+    ${f.summary.bad?`<div class="note bad">${f.summary.bad} unit${f.summary.bad>1?"s were":" was"} filed out of compliance with your explanation. The Housing Safety Office will contact you.</div>`:""}
+    <div class="actions"><span></span><div class="r">
+      <button class="btn" id="print">Printable version</button>
+      <button class="btn" id="restart">Start another filing</button></div></div>
+    <h3>Email receipt</h3>
+    <div class="email">
+      <div class="email-h"><span>To</span><b>${esc(f.owner.email)}</b><span>From</span><span style="color:var(--ink)">Rental Registration &lt;registration@prototype.invalid&gt;</span><span>Subject</span><b>${esc(emailSubject(f))}</b><span>Status</span><span style="color:var(--ink)">${f.emailQueued?"Queued in the prototype outbox (not delivered)":"Shown here only (outbox unavailable)"}</span></div>
+      <div class="email-b">${esc(emailBody(f))}</div>
+    </div>
+  </div>`;
+}
+
+/* ---------- receipt text ---------- */
+const emailSubject = f => `Rental registration receipt ${f.id}: ${f.prop.address}`;
+function emailBody(f){
+  const L = [];
+  L.push(`Hello ${f.owner.name},`, "", `Your license year ${LY} rental registration has been received.`, "");
+  L.push(`Confirmation:   ${f.id}`, `Filed:          ${new Date(f.submittedAt).toLocaleString()}`, `License:        ${f.prop.license}`, `Property:       ${f.prop.address}`, `Parcel:         ${f.prop.parcel || "-"}`, "");
+  L.push(`Units registered: ${f.units.length}`, `Fee:            ${f.units.length} x ${usd2(FEE_PER_UNIT)} = ${usd2(f.fee)}`, `Paid with:      ${f.payment.label}`, `Transaction:    ${f.payment.txn}`, "");
+  L.push(`Rent check:     ${f.summary.ok} in compliance, ${f.summary.warn} need a note, ${f.summary.bad} out of compliance`);
+  f.units.forEach(u => { if (u.sev !== "ok") L.push(`  - Unit ${u.label}: ${SEV_LABEL[u.sev]}. ${u.issues.filter(i=>i.sev===u.sev).map(i=>i.msg).join(" ")}`); });
+  L.push("", "Keep this receipt with your records. You can open a printable copy of the full filing from the confirmation page.", "", "Rental Registration (prototype)");
+  return L.join("\n");
+}
+
+/* ---------- submit ---------- */
+async function submitPayment(label, txnPrefix){
+  S.pay.busy = true; S.pay.err = ""; renderStage();
+  await new Promise(r => setTimeout(r, 1300));
+  const rows = S.units.map(u => { const l = check(u); return {
+    label:u.label, beds:num(u.beds), baths:num(u.baths), exemption:EXEMPT[+u.ex], ex:+u.ex, base:num(u.base), prev:num(u.prev), cur:num(u.cur),
+    a:num(u.a)||0, b:num(u.b)||0, c:num(u.c)||0, d:num(u.d)||0, boardOrder:u.order||"", voluntaryTurnover:!!u.turnover, moveOutDate:u.moveDate||"",
+    bankRem:num(u.bankRem), deposit:num(u.dep), sev:sevOf(l), issues:l.map(i=>({sev:i.sev,msg:i.msg,rule:i.rule})) }; });
+  const t = {ok:0,warn:0,bad:0}; rows.forEach(r=>t[r.sev]=(t[r.sev]||0)+1);
+  const f = { id: confId(), licenseYear: LY, submittedAt: new Date().toISOString(),
+    prop: {...S.prop, priorFilingYear: S.lic && !S.lic.isNew ? S.lic.y : null},
+    owner: {...S.owner}, units: rows, summary: t, fee: rows.length*FEE_PER_UNIT,
+    explanation: S.explain, signature: S.sig, certified: S.cert,
+    payment: {method: S.pay.method === "gpay" ? "Google Pay" : "Card", label, txn: txnPrefix + "-" + Math.random().toString(36).slice(2,10).toUpperCase(), simulated: true},
+    status: t.bad ? "Referred for review" : "Filed", saved:false, emailQueued:false };
+  await capsReady;
+  if (DB) {
+    try {
+      if (USER?.id) { try { f.submittedBy = await USER.id(); } catch {} }
+      const body = JSON.parse(JSON.stringify(f)); delete body.saved; delete body.emailQueued;
+      await DB.collection("registry/ly2027/filings").doc(f.id).set(body);
+      f.saved = true;
+      try {
+        await DB.collection("registry/ly2027/outbox").doc(f.id).set({to:f.owner.email, subject:emailSubject(f), body:emailBody(f), filingId:f.id, queuedAt:new Date().toISOString(), status:"queued (prototype: not delivered)"});
+        f.emailQueued = true;
+      } catch {}
+    } catch (e) {
+      f.saveNote = (e && (e.code === "permission_denied" || e.code === "not_granted")) ?
+        "You can view this prototype but not write to its registry, so the filing was kept on this page only. Ask the owner for Contributor access." :
+        "The registry could not be reached, so the filing was kept on this page only (" + (e?.code || e?.message || "error") + ").";
+    }
+  } else f.saveNote = "The registry is only available when this page is opened on claude.ai, so the filing was kept on this page only.";
+  S.filing = f; S.pay.busy = false; S.step = 5; S.maxStep = 5; render(); window.scrollTo({top:0});
+}
+
+const TEST_CARDS = {"4242424242424242":"Visa","4000056655665556":"Visa debit","5555555555554444":"Mastercard","378282246310005":"Amex"};
+function payCard(){
+  const p = S.pay, n = p.card.replace(/\D/g,"");
+  const m = p.exp.match(/^\s*(\d{1,2})\s*\/\s*(\d{2})\s*$/);
+  if (!p.cname.trim()) p.err = "Enter the name on the card.";
+  else if (!TEST_CARDS[n]) p.err = "This prototype accepts only the test card numbers listed above.";
+  else if (!m || +m[1] < 1 || +m[1] > 12 || new Date(2000 + +m[2], +m[1], 1) <= new Date()) p.err = "Enter an expiry date in the future, as MM/YY.";
+  else if (!/^\d{3,4}$/.test(p.cvc.trim())) p.err = "Enter the 3- or 4-digit security code.";
+  else if (!/^\d{5}$/.test(p.zip.trim())) p.err = "Enter a 5-digit ZIP code.";
+  else { p.err = ""; const label = `${TEST_CARDS[n]} •••• ${n.slice(-4)} (test)`; p.card = ""; p.cvc = ""; return submitPayment(label, "SIM-CC"); }
+  renderStage();
+}
+function openGpay(){
+  const fee = S.units.length*FEE_PER_UNIT;
+  const sc = document.createElement("div"); sc.className = "scrim";
+  sc.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gp-t">
+    <div class="gp-head"><b id="gp-t">Google Pay</b><span class="pill todo">Simulated</span></div>
+    <div class="small muted">Rental Registration (prototype)</div>
+    <div class="gp-card"><div class="gp-chip">VISA</div><div><b>Visa •••• 4242</b><div class="small muted">Test card</div></div></div>
+    <dl class="kv"><dt>Registration fee</dt><dd class="num"><b>${usd2(fee)}</b></dd></dl>
+    <button class="gpay" id="gp-ok">Pay ${usd2(fee)}</button>
+    <button class="btn" id="gp-cancel">Cancel</button></div>`;
+  document.body.appendChild(sc);
+  const close = () => sc.remove();
+  sc.querySelector("#gp-cancel").onclick = close;
+  sc.addEventListener("click", e => { if (e.target === sc) close(); });
+  sc.querySelector("#gp-ok").onclick = () => { close(); submitPayment("Google Pay · Visa •••• 4242 (test)", "SIM-GP"); };
+  sc.querySelector("#gp-ok").focus();
+}
+
+/* ---------- printable version ---------- */
+function paperHtml(f){
+  const kv = (a,b) => `<span>${esc(a)}</span><b>${esc(b)}</b>`;
+  return `<div class="paper" id="paper">
+    <div class="p-head"><div><h1>Long-Term Rental Registration</h1><div>License year ${f.licenseYear} · Rents as of November 1, ${f.licenseYear-1}</div><div style="color:#555">Prototype record. Not an official City of Portland document.</div></div>
+      <div class="stamp">${esc(f.id)}<br>${esc(new Date(f.submittedAt).toLocaleDateString())}<br>${esc(f.status)}</div></div>
+    <h2>Property</h2><div class="p-kv">${kv("License #",f.prop.license)}${kv("Parcel ID",f.prop.parcel||"—")}${kv("Address",f.prop.address)}${kv("Units registered",String(f.units.length))}</div>
+    <h2>Owner</h2><div class="p-kv">${kv("Owner of record",f.owner.name)}${kv("Owner type",f.owner.type)}${kv("Mailing address",f.owner.mail||"—")}${kv("Email",f.owner.email)}${kv("Phone",f.owner.phone||"—")}${kv("Local contact",[f.owner.localName,f.owner.localPhone].filter(Boolean).join(", ")||"—")}</div>
+    <h2>Units and rents</h2>
+    <div class="paper-table"><table><thead><tr><th>Unit</th><th>Bd/Ba</th><th>Exempt</th><th>Base</th><th>Nov 2025</th><th>(a)</th><th>(b)</th><th>(c)</th><th>(d)</th><th>Nov 2026</th><th>Bank left</th><th>Deposit</th><th>Check</th></tr></thead><tbody>
+    ${f.units.map(u=>`<tr><td>${esc(u.label)}</td><td>${u.beds??"—"}/${u.baths??"—"}</td><td>${u.ex?"Yes":"No"}</td><td>${usd(u.base)}</td><td>${usd(u.prev)}</td><td>${usd2(u.a)}</td><td>${usd2(u.b)}</td><td>${usd2(u.c)}</td><td>${usd2(u.d)}</td><td>${usd(u.cur)}</td><td>${usd(u.bankRem)}</td><td>${usd(u.deposit)}</td><td>${esc(SEV_LABEL[u.sev])}</td></tr>`).join("")}
+    </tbody></table></div>
+    <h2>Compliance notes</h2>
+    ${f.units.filter(u=>u.sev!=="ok").map(u=>`<div class="p-flag"><b>Unit ${esc(u.label)}:</b> ${u.issues.filter(i=>i.sev!=="ok").map(i=>esc(i.msg)+(i.rule?` (${esc(i.rule)})`:"")).join(" ")}</div>`).join("") || `<div class="p-flag">All covered units within the ${pct(THIS_AIP)} allowable increase and the base-rent ceiling.</div>`}
+    ${f.explanation?`<div class="p-flag"><b>Owner's explanation:</b> ${esc(f.explanation)}</div>`:""}
+    <h2>Payment</h2><div class="p-kv">${kv("Fee",`${f.units.length} × ${usd2(FEE_PER_UNIT)} = ${usd2(f.fee)}`)}${kv("Method",f.payment.label)}${kv("Transaction",f.payment.txn)}${kv("Status","Paid (simulated)")}</div>
+    <h2>Certification</h2><p>I certify that the information in this registration is true and complete, and that I gave each tenant the notices the rent stabilization ordinance requires.</p>
+    <div class="sig"><div>Signed: <b style="color:#111">${esc(f.signature)}</b></div><div>Date: <b style="color:#111">${esc(new Date(f.submittedAt).toLocaleDateString())}</b></div></div>
+  </div>`;
+}
+function openPaper(f){
+  const sc = document.createElement("div"); sc.className = "paper-scrim"; sc.id = "paper-scrim";
+  sc.innerHTML = `<div class="paper-bar"><button class="btn" id="p-close">Close</button>
+     <div style="display:flex;gap:8px;flex-wrap:wrap">${DL?`<button class="btn primary" id="p-pdf">Download PDF</button>`:""}</div></div>
+     ${DL?"":`<p class="small muted" style="max-width:8.5in;margin:0 auto 10px">To print, open this page in its own browser tab and use the browser's Print command; only the record prints.</p>`}
+     ${paperHtml(f)}`;
+  document.body.appendChild(sc);
+  sc.querySelector("#p-close").onclick = () => sc.remove();
+  sc.querySelector("#p-pdf")?.addEventListener("click", () => savePdf(f));
+  sc.querySelector("#p-close").focus();
+}
+const latin = s => String(s ?? "").replace(/[–—]/g,"-").replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/•/g,"*").replace(/×/g,"x").replace(/[^\x20-\xFF]/g,"");
+async function savePdf(f){
+  if (!window.jspdf?.jsPDF) { toast("The PDF library didn't load. Try again in a moment."); return; }
+  const doc = new window.jspdf.jsPDF({unit:"pt", format:"letter"}); const W = 612, M = 40; let y = 50;
+  doc.setFont("helvetica","bold"); doc.setFontSize(15); doc.text("Long-Term Rental Registration", M, y);
+  doc.setFontSize(10); doc.text(latin(f.id), W-M, y, {align:"right"});
+  y += 15; doc.setFont("helvetica","normal"); doc.setFontSize(9);
+  doc.text(`License year ${f.licenseYear} - rents as of November 1, ${f.licenseYear-1}`, M, y); doc.text(latin(new Date(f.submittedAt).toLocaleString()), W-M, y, {align:"right"});
+  y += 12; doc.setTextColor(110); doc.text("Prototype record. Not an official City of Portland document.", M, y); doc.setTextColor(0);
+  const kvs = (title, pairs) => { y += 22; doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.text(title.toUpperCase(), M, y); doc.setLineWidth(.8); doc.line(M, y+3, W-M, y+3); y += 16; doc.setFontSize(9);
+    pairs.forEach(([k,v]) => { doc.setFont("helvetica","normal"); doc.setTextColor(100); doc.text(latin(k), M, y); doc.setTextColor(0); doc.setFont("helvetica","bold"); const lines = doc.splitTextToSize(latin(v), W-M-150); doc.text(lines, M+110, y); y += 12*lines.length; }); };
+  kvs("Property", [["License #", f.prop.license],["Address", f.prop.address],["Parcel ID", f.prop.parcel||"-"],["Status", f.status]]);
+  kvs("Owner", [["Owner of record", `${f.owner.name} (${f.owner.type})`],["Mailing address", f.owner.mail||"-"],["Email / phone", `${f.owner.email}  ${f.owner.phone||""}`],["Local contact", [f.owner.localName,f.owner.localPhone].filter(Boolean).join(", ")||"-"]]);
+  y += 14;
+  doc.autoTable({ startY: y, margin:{left:M,right:M}, styles:{fontSize:7.5, cellPadding:3}, headStyles:{fillColor:[18,58,68]},
+    head: [["Unit","Bd/Ba","Exempt","Base","Nov 2025","(a)","(b)","(c)","(d)","Nov 2026","Bank left","Deposit","Check"]],
+    body: f.units.map(u => [latin(u.label), `${u.beds??"-"}/${u.baths??"-"}`, u.ex?"Yes":"No", usd(u.base), usd(u.prev), usd2(u.a), usd2(u.b), usd2(u.c), usd2(u.d), usd(u.cur), usd(u.bankRem), usd(u.deposit), SEV_LABEL[u.sev]].map(latin)),
+    columnStyles: {0:{halign:"left"}}, didParseCell: d => { if (d.section==="body" && d.column.index>2 && d.column.index<12) d.cell.styles.halign = "right"; } });
+  y = doc.lastAutoTable.finalY;
+  const notes = f.units.filter(u=>u.sev!=="ok").map(u => `Unit ${u.label}: ` + u.issues.filter(i=>i.sev!=="ok").map(i=>i.msg + (i.rule?` (${i.rule})`:"")).join(" "));
+  if (f.explanation) notes.push("Owner's explanation: " + f.explanation);
+  if (notes.length) { y += 22; doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.text("COMPLIANCE NOTES", M, y); y += 14; doc.setFont("helvetica","normal"); doc.setFontSize(8.5);
+    notes.forEach(n => { const lines = doc.splitTextToSize(latin(n), W-2*M); if (y + 11*lines.length > 740) { doc.addPage(); y = 50; } doc.text(lines, M, y); y += 11*lines.length + 3; }); }
+  if (y > 640) { doc.addPage(); y = 30; }
+  kvs("Payment", [["Fee", `${f.units.length} x ${usd2(FEE_PER_UNIT)} = ${usd2(f.fee)}`],["Method", f.payment.label],["Transaction", `${f.payment.txn} (simulated)`]]);
+  y += 20; doc.setFont("helvetica","normal"); doc.setFontSize(8.5);
+  doc.text(doc.splitTextToSize("I certify that the information in this registration is true and complete, and that I gave each tenant the notices the rent stabilization ordinance requires.", W-2*M), M, y);
+  y += 40; doc.line(M, y, M+240, y); doc.line(W-M-160, y, W-M, y); y += 11; doc.text(latin("Signed: " + f.signature), M, y); doc.text(latin("Date: " + new Date(f.submittedAt).toLocaleDateString()), W-M-160, y);
+  try { await DL.save({filename: `${f.id}-rental-registration.pdf`, data: doc.output("blob")}); }
+  catch (e) { if (e?.code !== "declined") toast("The PDF couldn't be saved (" + (e?.code || "error") + ")."); }
+}
+
+/* ---------- city registry view ---------- */
+let REG = [], regTimer = null;
+function startRegistry(){
+  if (!DB) { $("#reg-status").textContent = "The registry is available when this page is opened on claude.ai."; renderReg(); return; }
+  regTimer = setTimeout(() => { $("#reg-status").textContent = "The registry can't be reached yet. Filings will appear when it answers."; }, 10000);
+  DB.collection("registry/ly2027/filings").orderBy("submittedAt","desc").limit(500).onSnapshot(snap => {
+    REG = snap.docs.map(d => d.data()).filter(Boolean);
+    if (!snap.metadata.fromCache) { clearTimeout(regTimer); }
+    const units = REG.reduce((s,f)=>s+(f.units?.length||0),0), fees = REG.reduce((s,f)=>s+(+f.fee||0),0);
+    $("#reg-status").textContent = `${REG.length} filing${REG.length===1?"":"s"} · ${units} units · ${usd2(fees)} in fees (simulated)` + (snap.metadata.fromCache ? " · updating…" : "");
+    renderReg();
+  }, e => { clearTimeout(regTimer); $("#reg-status").textContent = "The registry couldn't be read (" + (e?.code || "error") + ")."; });
+}
+function renderReg(){
+  const el = $("#reg-table");
+  if (!REG.length) { el.innerHTML = `<div class="empty">No license year 2027 filings yet. Completed registrations from the <b>File a registration</b> tab appear here, one row per filing, for the Housing Safety Office to review.</div>`; return; }
+  el.innerHTML = `<table><thead><tr><th>Confirmation</th><th>Filed</th><th>License</th><th>Property</th><th>Owner</th><th>Units</th><th>OK</th><th>Note</th><th>Over</th><th>Fee</th><th>Status</th></tr></thead><tbody>
+   ${REG.map((f,i)=>`<tr class="click" data-reg="${i}" tabindex="0"><td>${esc(f.id)}</td><td>${esc(new Date(f.submittedAt).toLocaleDateString())}</td><td>${esc(f.prop?.license)}</td><td class="txt">${esc(f.prop?.address)}</td><td class="txt">${esc(f.owner?.name)}</td><td>${f.units?.length||0}</td><td>${f.summary?.ok||0}</td><td>${f.summary?.warn||0}</td><td>${f.summary?.bad||0}</td><td>${usd2(f.fee)}</td><td class="txt"><span class="pill ${f.summary?.bad?"bad":"ok"}">${esc(f.status)}</span></td></tr>`).join("")}
+  </tbody></table>`;
+}
+
+/* ---------- events ---------- */
+function setPath(path, val){
+  const ks = path.split("."); let o = S; for (let i=0;i<ks.length-1;i++) o = o[ks[i]]; o[ks[ks.length-1]] = val;
+}
+function refreshUnit(i){
+  const u = S.units[i], card = document.querySelector(`.unit[data-u="${i}"]`); if (!card) return;
+  const s = unitSummary(u); card.dataset.sev = s.sev;
+  card.querySelector("summary").innerHTML = s.html;
+  card.querySelector("#"+CSS.escape(u.id+"-iss")).innerHTML = issuesHtml(s.list);
+  renderRail();
+}
+document.addEventListener("input", e => {
+  const k = e.target.dataset?.k; if (!k) return;
+  const v = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+  if (k === "q") return;
+  setPath(k, v);
+  const m = k.match(/^units\.(\d+)\.(\w+)$/);
+  if (m) { if (m[2]==="turnover") { const i=+m[1]; S.units[i].open=true; renderStage(); } else refreshUnit(+m[1]); return; }
+  if (k.startsWith("prop.")) renderRail();
+  if (S.step === 3 && (k==="cert"||k==="sig"||k==="explain")) {
+    const pos = e.target.selectionStart;
+    renderStage(); const el = document.querySelector(`[data-k="${k}"]`); if (el) { el.focus(); if (pos!=null && el.setSelectionRange) try{el.setSelectionRange(pos,pos)}catch{} }
+  }
+});
+document.addEventListener("change", e => { if (e.target.dataset?.k?.match(/^units\.\d+\.ex$/)) { const i=+e.target.dataset.k.split(".")[1]; S.units[i].ex=+e.target.value; refreshUnit(i);} });
+document.addEventListener("input", e => { if (e.target.id === "q") { search(e.target.value); const pos = e.target.selectionStart; renderStage(); const q=$("#q"); q.focus(); q.setSelectionRange(pos,pos); } });
+document.addEventListener("toggle", e => { const d = e.target; if (d.classList?.contains("unit")) S.units[+d.dataset.u].open = d.open; }, true);
+document.addEventListener("submit", e => { if (e.target.id === "cardform") { e.preventDefault(); payCard(); } });
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, tr[data-reg]"); if (!t) return;
+  if (t.id === "tab-file" || t.id === "tab-reg") {
+    const reg = t.id === "tab-reg"; $("#tab-file").setAttribute("aria-selected", !reg); $("#tab-reg").setAttribute("aria-selected", reg);
+    $("#view-file").hidden = reg; $("#view-reg").hidden = !reg; return;
+  }
+  if (t.dataset.go != null) return go(+t.dataset.go);
+  if (t.dataset.pick != null) { pickLicense(S.results[+t.dataset.pick]); S.maxStep = Math.max(S.maxStep, 0); render(); return; }
+  if (t.id === "newreg") { newRegistration(); render(); return; }
+  if (t.hasAttribute("data-next")) return go(S.step + 1);
+  if (t.hasAttribute("data-back")) return go(S.step - 1);
+  if (t.id === "addunit") { addUnit(); renderStage(); renderRail(); document.querySelector(".unit:last-child input")?.focus(); return; }
+  if (t.dataset.del != null) { S.units.splice(+t.dataset.del, 1); renderStage(); renderRail(); return; }
+  if (t.id === "expand" || t.id === "collapse") { S.units.forEach(u => u.open = t.id === "expand"); renderStage(); return; }
+  if (t.id === "sample") { fillSample(); renderStage(); renderRail(); toast("Sample rents filled in. One unit has an over-cap increase so you can see the check."); return; }
+  if (t.dataset.pm) { S.pay.method = t.dataset.pm; S.pay.err = ""; renderStage(); return; }
+  if (t.id === "gpay") return openGpay();
+  if (t.id === "print") return openPaper(S.filing);
+  if (t.id === "restart") { Object.assign(S, {step:0, maxStep:0, lic:null, query:"", results:[], prop:{license:"",address:"",parcel:"",declared:""}, units:[], cert:false, sig:"", explain:"", filing:null, pay:{method:"gpay",card:"",exp:"",cvc:"",cname:"",zip:"",busy:false,err:""}}); render(); return; }
+  if (t.dataset.reg != null) return openPaper(REG[+t.dataset.reg]);
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.("tr[data-reg]")) openPaper(REG[+e.target.dataset.reg]); if (e.key === "Escape") { document.querySelector(".scrim")?.remove(); document.querySelector(".paper-scrim")?.remove(); } });
+
+function fillSample(){
+  let firstCovered = true;
+  S.units.forEach(u => {
+    const rec = u.hist.length ? R(lastRec(u.hist)) : null;
+    if (u.prev === "") { const base = rec && rec.cur >= 100 ? rec.cur : (num(u.base) || 1500); u.prev = String(Math.round(base * 1.025)); }
+    const P = +u.prev;
+    if (u.base === "") u.base = rec && rec.base > 0 ? String(rec.base) : String(Math.round(P / 1.15));
+    if (u.cur === "") {
+      if (+u.ex === 0 && firstCovered && S.units.length > 1) { u.cur = String(Math.round(P * 1.12)); u.a = (THIS_AIP*P).toFixed(2); firstCovered = false; }
+      else { u.cur = (P * (1+THIS_AIP)).toFixed(2); u.a = +u.ex ? "" : (THIS_AIP*P).toFixed(2); }
+    }
+    if (u.dep === "" || +u.dep > +u.cur) u.dep = String(Math.round(+u.prev));
+    if (u.bankRem === "") u.bankRem = "0";
+    if (!u.label) u.label = "Unit " + (S.units.indexOf(u) + 1);
+  });
+}
+
+render();
+</script>
