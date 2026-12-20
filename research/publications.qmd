@@ -13,6 +13,12 @@ toc-location: right
 <li>John D. O'Brien. <span class="pub-title">"The topological analysis of mixture models."</span></li>
 </ul>
 
+## Data and software
+
+<ul class="pub-list">
+<li>John D. O'Brien. 2026. <span class="pub-title">"Atlas of Voting Blocs."</span> <span class="pub-venue">Zenodo</span>. [<a href="https://cascobayesian.github.io/atlas/">atlas</a>] [<a href="https://doi.org/10.5281/zenodo.24669180">doi: code</a>] [<a href="https://doi.org/10.5281/zenodo.24669252">doi: data</a>] [<a href="https://github.com/cascobayesian/atlas">GitHub</a>]</li>
+</ul>
+
 ## Peer-reviewed publications
 
 <ul class="pub-list">
