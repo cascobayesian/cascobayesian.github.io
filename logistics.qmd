@@ -7,5 +7,6 @@ search: false
 
 - [Travel](travel.qmd): itinerary for Europe, India and Thailand
 - [People to meet](researchers.qmd): scholars, researchers and journalists, by country and subject
+- [Voting blocs and the literature](https://claude.ai/artifact/VALxX99bLGBB5wGqgUqKKi): how the atlas blocs fit each country's standard frameworks, with ten researchers per country
 - [Conferences](conferences.qmd): meetings, dates and deadlines for 2026–27
 - [Grants](grants.qmd): funding opportunities and deadlines
