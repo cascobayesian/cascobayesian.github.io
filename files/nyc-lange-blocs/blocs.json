@@ -1,0 +1,5146 @@
+{
+  "lange": [
+    {
+      "name": "No Kings Marchers",
+      "color": "#017FFD",
+      "n_nta": 5,
+      "harris": 91
+    },
+    {
+      "name": "Black Belt",
+      "color": "#009076",
+      "n_nta": 26,
+      "harris": 88
+    },
+    {
+      "name": "Commie Corridor Sr.",
+      "color": "#B700A2",
+      "n_nta": 20,
+      "harris": 82
+    },
+    {
+      "name": "Capitalist Corridor",
+      "color": "#49FFFF",
+      "n_nta": 5,
+      "harris": 80
+    },
+    {
+      "name": "MSNBC Viewers",
+      "color": "#41B8DB",
+      "n_nta": 16,
+      "harris": 78
+    },
+    {
+      "name": "Commie Corridor Jr.",
+      "color": "#DE6CDD",
+      "n_nta": 21,
+      "harris": 77
+    },
+    {
+      "name": "The Forgotten People",
+      "color": "#F7D501",
+      "n_nta": 30,
+      "harris": 72
+    },
+    {
+      "name": "Open Doors",
+      "color": "#FFB23A",
+      "n_nta": 16,
+      "harris": 65
+    },
+    {
+      "name": "Swing States",
+      "color": "#00DCA6",
+      "n_nta": 23,
+      "harris": 51
+    },
+    {
+      "name": "Anti-Commie Corridor",
+      "color": "#F75F4E",
+      "n_nta": 17,
+      "harris": 34
+    },
+    {
+      "name": "Bunker's Descendents",
+      "color": "#FF0100",
+      "n_nta": 18,
+      "harris": 30
+    }
+  ],
+  "blocs": [
+    {
+      "bloc": 2,
+      "name": "Brownstone Progressives",
+      "color": "#017FFD",
+      "lange_base": "No Kings Marchers",
+      "shaded": false,
+      "n": 254,
+      "harris": 91
+    },
+    {
+      "bloc": 1,
+      "name": "The Gentrification Frontier",
+      "color": "#B700A2",
+      "lange_base": "Commie Corridor Sr.",
+      "shaded": false,
+      "n": 235,
+      "harris": 89
+    },
+    {
+      "bloc": 5,
+      "name": "Reform Democrats",
+      "color": "#41B8DB",
+      "lange_base": "MSNBC Viewers",
+      "shaded": false,
+      "n": 242,
+      "harris": 88
+    },
+    {
+      "bloc": 3,
+      "name": "Black and Latino Working Class",
+      "color": "#009076",
+      "lange_base": "Black Belt",
+      "shaded": false,
+      "n": 962,
+      "harris": 84
+    },
+    {
+      "bloc": 4,
+      "name": "Uptown",
+      "color": "#FFBAFF",
+      "lange_base": "Commie Corridor Jr.",
+      "shaded": true,
+      "n": 242,
+      "harris": 83
+    },
+    {
+      "bloc": 6,
+      "name": "The Ditmars Commons",
+      "color": "#DE6CDD",
+      "lange_base": "Commie Corridor Jr.",
+      "shaded": false,
+      "n": 297,
+      "harris": 77
+    },
+    {
+      "bloc": 8,
+      "name": "Co-op Country",
+      "color": "#49FFFF",
+      "lange_base": "Capitalist Corridor",
+      "shaded": false,
+      "n": 241,
+      "harris": 77
+    },
+    {
+      "bloc": 7,
+      "name": "Establishment Latinos",
+      "color": "#F7D501",
+      "lange_base": "The Forgotten People",
+      "shaded": false,
+      "n": 419,
+      "harris": 67
+    },
+    {
+      "bloc": 9,
+      "name": "Immigrant Bellwethers",
+      "color": "#FFB23A",
+      "lange_base": "Open Doors",
+      "shaded": false,
+      "n": 285,
+      "harris": 61
+    },
+    {
+      "bloc": 10,
+      "name": "Middle-Class Queens",
+      "color": "#00DCA6",
+      "lange_base": "Swing States",
+      "shaded": false,
+      "n": 324,
+      "harris": 52
+    },
+    {
+      "bloc": 11,
+      "name": "The Immigrant Right",
+      "color": "#A20000",
+      "lange_base": "Bunker's Descendents",
+      "shaded": true,
+      "n": 340,
+      "harris": 38
+    },
+    {
+      "bloc": 12,
+      "name": "Thin Blue Line",
+      "color": "#FF0100",
+      "lange_base": "Bunker's Descendents",
+      "shaded": false,
+      "n": 226,
+      "harris": 26
+    },
+    {
+      "bloc": 13,
+      "name": "Orthodox/Hasidic Brooklyn",
+      "color": "#F75F4E",
+      "lange_base": "Anti-Commie Corridor",
+      "shaded": false,
+      "n": 85,
+      "harris": 12
+    }
+  ],
+  "xt": [
+    {
+      "l": "Anti-Commie Corridor",
+      "s": [0, 0, 0.033, 0, 0, 0.005, 0.032, 0.012, 0.051, 0.162, 0.34, 0.128, 0.236]
+    },
+    {
+      "l": "Bunker's Descendents",
+      "s": [0, 0, 0, 0, 0, 0, 0.002, 0, 0.01, 0.05, 0.258, 0.677, 0.003]
+    },
+    {
+      "l": "Capitalist Corridor",
+      "s": [0, 0, 0, 0.007, 0.286, 0.058, 0.005, 0.634, 0, 0.01, 0, 0, 0]
+    },
+    {
+      "l": "Commie Corridor Jr.",
+      "s": [0.148, 0.079, 0.022, 0.13, 0.129, 0.174, 0.041, 0.126, 0.045, 0.079, 0.019, 0.007, 0.002]
+    },
+    {
+      "l": "Commie Corridor Sr.",
+      "s": [0.275, 0.25, 0.046, 0.056, 0.002, 0.275, 0.015, 0.008, 0.046, 0.023, 0.002, 0.001, 0]
+    },
+    {
+      "l": "MSNBC Viewers",
+      "s": [0.002, 0.003, 0.002, 0.001, 0.406, 0.104, 0.018, 0.317, 0.055, 0.057, 0.024, 0.01, 0]
+    },
+    {
+      "l": "No Kings Marchers",
+      "s": [0.012, 0.75, 0.023, 0.029, 0.177, 0.009, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "l": "Open Doors",
+      "s": [0, 0, 0.217, 0.022, 0, 0.026, 0.367, 0.01, 0.254, 0.096, 0.008, 0, 0]
+    },
+    {
+      "l": "Swing States",
+      "s": [0, 0, 0.036, 0, 0, 0.007, 0.097, 0, 0.179, 0.351, 0.284, 0.046, 0]
+    },
+    {
+      "l": "Black Belt",
+      "s": [0.032, 0, 0.797, 0.106, 0, 0, 0.022, 0, 0.019, 0.007, 0.013, 0, 0.004]
+    },
+    {
+      "l": "The Forgotten People",
+      "s": [0.005, 0, 0.53, 0.087, 0, 0.003, 0.296, 0, 0.053, 0.026, 0, 0, 0]
+    }
+  ],
+  "xt_cols": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+  "stats": {
+    "ari_ed": 0.26,
+    "ari_nta": 0.34,
+    "ari_ceiling": 0.47,
+    "r2": [
+      {
+        "p": "lange",
+        "label": "Lange (11, NTA)",
+        "measures": 0.65,
+        "harris": 0.73,
+        "prim": 0.53,
+        "gen": 0.7
+      },
+      {
+        "p": "k13_nta",
+        "label": "BBMM 2% K=13 NTA-modal",
+        "measures": 0.73,
+        "harris": 0.78,
+        "prim": 0.48,
+        "gen": 0.72
+      },
+      {
+        "p": "k13",
+        "label": "BBMM 2% K=13 (ED)",
+        "measures": 0.87,
+        "harris": 0.89,
+        "prim": 0.6,
+        "gen": 0.84
+      },
+      {
+        "p": "harris11_nta",
+        "label": "Harris-24 bins, 11 (NTA)",
+        "measures": 0.53,
+        "harris": 0.86,
+        "prim": 0.12,
+        "gen": 0.6
+      }
+    ]
+  },
+  "ntas": [
+    {
+      "name": "Greenpoint",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 2,
+          "s": 0.72
+        },
+        {
+          "b": 6,
+          "s": 0.28
+        }
+      ],
+      "sh": {
+        "2": 0.721,
+        "6": 0.279
+      }
+    },
+    {
+      "name": "Williamsburg",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 2,
+          "s": 0.52
+        },
+        {
+          "b": 1,
+          "s": 0.24
+        },
+        {
+          "b": 6,
+          "s": 0.2
+        }
+      ],
+      "sh": {
+        "2": 0.524,
+        "1": 0.242,
+        "6": 0.197,
+        "7": 0.022,
+        "11": 0.016
+      }
+    },
+    {
+      "name": "South Williamsburg",
+      "boro": "Brooklyn",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 13,
+          "s": 0.4
+        },
+        {
+          "b": 11,
+          "s": 0.26
+        },
+        {
+          "b": 12,
+          "s": 0.14
+        }
+      ],
+      "sh": {
+        "13": 0.395,
+        "11": 0.259,
+        "12": 0.137,
+        "10": 0.131,
+        "9": 0.078
+      }
+    },
+    {
+      "name": "East Williamsburg",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 2,
+          "s": 0.51
+        },
+        {
+          "b": 1,
+          "s": 0.22
+        },
+        {
+          "b": 9,
+          "s": 0.1
+        }
+      ],
+      "sh": {
+        "2": 0.508,
+        "1": 0.223,
+        "9": 0.101,
+        "4": 0.058,
+        "3": 0.049,
+        "6": 0.043,
+        "7": 0.018
+      }
+    },
+    {
+      "name": "Brooklyn Heights",
+      "boro": "Brooklyn",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 5,
+          "s": 0.93
+        },
+        {
+          "b": 2,
+          "s": 0.07
+        }
+      ],
+      "sh": {
+        "5": 0.934,
+        "2": 0.066
+      }
+    },
+    {
+      "name": "Downtown Brooklyn-DUMBO-Boerum Hill",
+      "boro": "Brooklyn",
+      "l": "No Kings Marchers",
+      "mix": [
+        {
+          "b": 2,
+          "s": 0.62
+        },
+        {
+          "b": 5,
+          "s": 0.25
+        },
+        {
+          "b": 6,
+          "s": 0.05
+        }
+      ],
+      "sh": {
+        "2": 0.622,
+        "5": 0.246,
+        "6": 0.052,
+        "3": 0.052,
+        "4": 0.027
+      }
+    },
+    {
+      "name": "Fort Greene",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 2,
+          "s": 0.69
+        },
+        {
+          "b": 1,
+          "s": 0.15
+        },
+        {
+          "b": 4,
+          "s": 0.1
+        }
+      ],
+      "sh": {
+        "2": 0.688,
+        "1": 0.149,
+        "4": 0.103,
+        "3": 0.06
+      }
+    },
+    {
+      "name": "Clinton Hill",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 2,
+          "s": 0.74
+        },
+        {
+          "b": 1,
+          "s": 0.17
+        },
+        {
+          "b": 4,
+          "s": 0.08
+        }
+      ],
+      "sh": {
+        "2": 0.738,
+        "1": 0.168,
+        "4": 0.08,
+        "6": 0.014
+      }
+    },
+    {
+      "name": "Brooklyn Navy Yard",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Bedford-Stuyvesant (West)",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 1,
+          "s": 0.71
+        },
+        {
+          "b": 2,
+          "s": 0.1
+        },
+        {
+          "b": 3,
+          "s": 0.07
+        }
+      ],
+      "sh": {
+        "1": 0.715,
+        "2": 0.096,
+        "3": 0.073,
+        "6": 0.037,
+        "4": 0.029,
+        "9": 0.021,
+        "12": 0.015,
+        "11": 0.014
+      }
+    },
+    {
+      "name": "Bedford-Stuyvesant (East)",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 1,
+          "s": 0.62
+        },
+        {
+          "b": 4,
+          "s": 0.25
+        },
+        {
+          "b": 3,
+          "s": 0.12
+        }
+      ],
+      "sh": {
+        "1": 0.621,
+        "4": 0.254,
+        "3": 0.124,
+        "2": 0.002
+      }
+    },
+    {
+      "name": "Bushwick (West)",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 1,
+          "s": 0.79
+        },
+        {
+          "b": 2,
+          "s": 0.18
+        },
+        {
+          "b": 4,
+          "s": 0.03
+        }
+      ],
+      "sh": {
+        "1": 0.794,
+        "2": 0.178,
+        "4": 0.028
+      }
+    },
+    {
+      "name": "Bushwick (East)",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 1,
+          "s": 0.87
+        },
+        {
+          "b": 4,
+          "s": 0.1
+        },
+        {
+          "b": 3,
+          "s": 0.03
+        }
+      ],
+      "sh": {
+        "1": 0.872,
+        "4": 0.096,
+        "3": 0.032
+      }
+    },
+    {
+      "name": "The Evergreens Cemetery",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Cypress Hills",
+      "boro": "Brooklyn",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.74
+        },
+        {
+          "b": 3,
+          "s": 0.26
+        }
+      ],
+      "sh": {
+        "7": 0.736,
+        "3": 0.264
+      }
+    },
+    {
+      "name": "East New York (North)",
+      "boro": "Brooklyn",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.99
+        },
+        {
+          "b": 7,
+          "s": 0.01
+        }
+      ],
+      "sh": {
+        "3": 0.991,
+        "7": 0.009
+      }
+    },
+    {
+      "name": "East New York-New Lots",
+      "boro": "Brooklyn",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Spring Creek-Starrett City",
+      "boro": "Brooklyn",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.92
+        },
+        {
+          "b": 7,
+          "s": 0.08
+        }
+      ],
+      "sh": {
+        "3": 0.916,
+        "7": 0.084
+      }
+    },
+    {
+      "name": "East New York-City Line",
+      "boro": "Brooklyn",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.81
+        },
+        {
+          "b": 7,
+          "s": 0.14
+        },
+        {
+          "b": 4,
+          "s": 0.04
+        }
+      ],
+      "sh": {
+        "3": 0.814,
+        "7": 0.144,
+        "4": 0.042
+      }
+    },
+    {
+      "name": "Highland Park-Cypress Hills Cemeteries (South)",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+      "boro": "Brooklyn",
+      "l": "No Kings Marchers",
+      "mix": [
+        {
+          "b": 2,
+          "s": 0.76
+        },
+        {
+          "b": 5,
+          "s": 0.12
+        },
+        {
+          "b": 4,
+          "s": 0.05
+        }
+      ],
+      "sh": {
+        "2": 0.763,
+        "5": 0.122,
+        "4": 0.053,
+        "3": 0.035,
+        "1": 0.02,
+        "6": 0.006
+      }
+    },
+    {
+      "name": "Park Slope",
+      "boro": "Brooklyn",
+      "l": "No Kings Marchers",
+      "mix": [
+        {
+          "b": 2,
+          "s": 0.96
+        },
+        {
+          "b": 5,
+          "s": 0.04
+        }
+      ],
+      "sh": {
+        "2": 0.961,
+        "5": 0.039
+      }
+    },
+    {
+      "name": "Windsor Terrace-South Slope",
+      "boro": "Brooklyn",
+      "l": "No Kings Marchers",
+      "mix": [
+        {
+          "b": 2,
+          "s": 0.6
+        },
+        {
+          "b": 5,
+          "s": 0.4
+        }
+      ],
+      "sh": {
+        "2": 0.597,
+        "5": 0.403
+      }
+    },
+    {
+      "name": "Sunset Park (West)",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 2,
+          "s": 0.48
+        },
+        {
+          "b": 6,
+          "s": 0.23
+        },
+        {
+          "b": 9,
+          "s": 0.11
+        }
+      ],
+      "sh": {
+        "2": 0.48,
+        "6": 0.234,
+        "9": 0.113,
+        "1": 0.078,
+        "7": 0.069,
+        "10": 0.026
+      }
+    },
+    {
+      "name": "Sunset Park (Central)",
+      "boro": "Brooklyn",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 10,
+          "s": 0.41
+        },
+        {
+          "b": 6,
+          "s": 0.3
+        },
+        {
+          "b": 9,
+          "s": 0.29
+        }
+      ],
+      "sh": {
+        "10": 0.408,
+        "6": 0.301,
+        "9": 0.291
+      }
+    },
+    {
+      "name": "Green-Wood Cemetery",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Prospect Heights",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 2,
+          "s": 0.94
+        },
+        {
+          "b": 1,
+          "s": 0.06
+        }
+      ],
+      "sh": {
+        "2": 0.94,
+        "1": 0.06
+      }
+    },
+    {
+      "name": "Crown Heights (North)",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 1,
+          "s": 0.44
+        },
+        {
+          "b": 2,
+          "s": 0.18
+        },
+        {
+          "b": 4,
+          "s": 0.16
+        }
+      ],
+      "sh": {
+        "1": 0.443,
+        "2": 0.18,
+        "4": 0.16,
+        "3": 0.151,
+        "6": 0.047,
+        "9": 0.02
+      }
+    },
+    {
+      "name": "Lincoln Terrace Park",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Crown Heights (South)",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 1,
+          "s": 0.33
+        },
+        {
+          "b": 11,
+          "s": 0.17
+        },
+        {
+          "b": 3,
+          "s": 0.16
+        }
+      ],
+      "sh": {
+        "1": 0.332,
+        "11": 0.169,
+        "3": 0.16,
+        "9": 0.112,
+        "6": 0.097,
+        "13": 0.044,
+        "7": 0.037,
+        "10": 0.033,
+        "2": 0.015
+      }
+    },
+    {
+      "name": "Prospect Lefferts Gardens-Wingate",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 1,
+          "s": 0.66
+        },
+        {
+          "b": 9,
+          "s": 0.15
+        },
+        {
+          "b": 4,
+          "s": 0.05
+        }
+      ],
+      "sh": {
+        "1": 0.664,
+        "9": 0.151,
+        "4": 0.049,
+        "6": 0.043,
+        "10": 0.041,
+        "3": 0.03,
+        "7": 0.022
+      }
+    },
+    {
+      "name": "Bay Ridge",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 10,
+          "s": 0.74
+        },
+        {
+          "b": 11,
+          "s": 0.12
+        },
+        {
+          "b": 9,
+          "s": 0.06
+        }
+      ],
+      "sh": {
+        "10": 0.738,
+        "11": 0.116,
+        "9": 0.059,
+        "8": 0.058,
+        "12": 0.029
+      }
+    },
+    {
+      "name": "Dyker Heights",
+      "boro": "Brooklyn",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.48
+        },
+        {
+          "b": 12,
+          "s": 0.41
+        },
+        {
+          "b": 10,
+          "s": 0.12
+        }
+      ],
+      "sh": {
+        "11": 0.477,
+        "12": 0.405,
+        "10": 0.118
+      }
+    },
+    {
+      "name": "Fort Hamilton",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Dyker Beach Park",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Bensonhurst",
+      "boro": "Brooklyn",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.6
+        },
+        {
+          "b": 10,
+          "s": 0.37
+        },
+        {
+          "b": 12,
+          "s": 0.04
+        }
+      ],
+      "sh": {
+        "11": 0.595,
+        "10": 0.367,
+        "12": 0.037
+      }
+    },
+    {
+      "name": "Bath Beach",
+      "boro": "Brooklyn",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.63
+        },
+        {
+          "b": 10,
+          "s": 0.21
+        },
+        {
+          "b": 12,
+          "s": 0.12
+        }
+      ],
+      "sh": {
+        "11": 0.632,
+        "10": 0.208,
+        "12": 0.118,
+        "9": 0.042
+      }
+    },
+    {
+      "name": "Gravesend (West)",
+      "boro": "Brooklyn",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.65
+        },
+        {
+          "b": 10,
+          "s": 0.34
+        },
+        {
+          "b": 13,
+          "s": 0.01
+        }
+      ],
+      "sh": {
+        "11": 0.648,
+        "10": 0.342,
+        "13": 0.011
+      }
+    },
+    {
+      "name": "Sunset Park (East)-Borough Park (West)",
+      "boro": "Brooklyn",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 9,
+          "s": 0.24
+        },
+        {
+          "b": 10,
+          "s": 0.24
+        },
+        {
+          "b": 12,
+          "s": 0.24
+        }
+      ],
+      "sh": {
+        "9": 0.244,
+        "10": 0.243,
+        "12": 0.242,
+        "11": 0.153,
+        "6": 0.114,
+        "4": 0.003,
+        "7": 0.001
+      }
+    },
+    {
+      "name": "Borough Park",
+      "boro": "Brooklyn",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 13,
+          "s": 0.92
+        },
+        {
+          "b": 11,
+          "s": 0.03
+        },
+        {
+          "b": 6,
+          "s": 0.02
+        }
+      ],
+      "sh": {
+        "13": 0.918,
+        "11": 0.027,
+        "6": 0.022,
+        "10": 0.022,
+        "12": 0.011,
+        "9": 0.001
+      }
+    },
+    {
+      "name": "Kensington",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 6,
+          "s": 0.52
+        },
+        {
+          "b": 2,
+          "s": 0.24
+        },
+        {
+          "b": 10,
+          "s": 0.11
+        }
+      ],
+      "sh": {
+        "6": 0.524,
+        "2": 0.243,
+        "10": 0.107,
+        "11": 0.097,
+        "12": 0.025,
+        "7": 0.004
+      }
+    },
+    {
+      "name": "Mapleton-Midwood (West)",
+      "boro": "Brooklyn",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 13,
+          "s": 0.8
+        },
+        {
+          "b": 11,
+          "s": 0.1
+        },
+        {
+          "b": 12,
+          "s": 0.08
+        }
+      ],
+      "sh": {
+        "13": 0.802,
+        "11": 0.102,
+        "12": 0.084,
+        "10": 0.012
+      }
+    },
+    {
+      "name": "Gravesend (South)",
+      "boro": "Brooklyn",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.69
+        },
+        {
+          "b": 10,
+          "s": 0.24
+        },
+        {
+          "b": 7,
+          "s": 0.07
+        }
+      ],
+      "sh": {
+        "11": 0.689,
+        "10": 0.242,
+        "7": 0.069,
+        "12": 0
+      }
+    },
+    {
+      "name": "Coney Island-Sea Gate",
+      "boro": "Brooklyn",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.62
+        },
+        {
+          "b": 7,
+          "s": 0.27
+        },
+        {
+          "b": 3,
+          "s": 0.06
+        }
+      ],
+      "sh": {
+        "11": 0.617,
+        "7": 0.275,
+        "3": 0.059,
+        "9": 0.05
+      }
+    },
+    {
+      "name": "Brighton Beach",
+      "boro": "Brooklyn",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.64
+        },
+        {
+          "b": 10,
+          "s": 0.25
+        },
+        {
+          "b": 12,
+          "s": 0.11
+        }
+      ],
+      "sh": {
+        "11": 0.639,
+        "10": 0.254,
+        "12": 0.106
+      }
+    },
+    {
+      "name": "Calvert Vaux Park",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Flatbush",
+      "boro": "Brooklyn",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 4,
+          "s": 0.4
+        },
+        {
+          "b": 1,
+          "s": 0.36
+        },
+        {
+          "b": 3,
+          "s": 0.18
+        }
+      ],
+      "sh": {
+        "4": 0.401,
+        "1": 0.36,
+        "3": 0.175,
+        "11": 0.035,
+        "13": 0.029
+      }
+    },
+    {
+      "name": "Flatbush (West)-Ditmas Park-Parkville",
+      "boro": "Brooklyn",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 1,
+          "s": 0.32
+        },
+        {
+          "b": 2,
+          "s": 0.27
+        },
+        {
+          "b": 6,
+          "s": 0.13
+        }
+      ],
+      "sh": {
+        "1": 0.317,
+        "2": 0.274,
+        "6": 0.127,
+        "10": 0.096,
+        "12": 0.09,
+        "8": 0.062,
+        "5": 0.034
+      }
+    },
+    {
+      "name": "Midwood",
+      "boro": "Brooklyn",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 12,
+          "s": 0.48
+        },
+        {
+          "b": 13,
+          "s": 0.46
+        },
+        {
+          "b": 11,
+          "s": 0.06
+        }
+      ],
+      "sh": {
+        "12": 0.48,
+        "13": 0.462,
+        "11": 0.057,
+        "10": 0.001
+      }
+    },
+    {
+      "name": "Gravesend (East)-Homecrest",
+      "boro": "Brooklyn",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.39
+        },
+        {
+          "b": 13,
+          "s": 0.37
+        },
+        {
+          "b": 12,
+          "s": 0.22
+        }
+      ],
+      "sh": {
+        "11": 0.391,
+        "13": 0.367,
+        "12": 0.218,
+        "10": 0.023
+      }
+    },
+    {
+      "name": "Madison",
+      "boro": "Brooklyn",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.61
+        },
+        {
+          "b": 12,
+          "s": 0.19
+        },
+        {
+          "b": 13,
+          "s": 0.16
+        }
+      ],
+      "sh": {
+        "11": 0.608,
+        "12": 0.19,
+        "13": 0.161,
+        "10": 0.04
+      }
+    },
+    {
+      "name": "Sheepshead Bay-Manhattan Beach-Gerritsen Beach",
+      "boro": "Brooklyn",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.57
+        },
+        {
+          "b": 12,
+          "s": 0.26
+        },
+        {
+          "b": 10,
+          "s": 0.07
+        }
+      ],
+      "sh": {
+        "11": 0.575,
+        "12": 0.258,
+        "10": 0.074,
+        "9": 0.049,
+        "7": 0.044
+      }
+    },
+    {
+      "name": "Ocean Hill",
+      "boro": "Brooklyn",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.47
+        },
+        {
+          "b": 4,
+          "s": 0.4
+        },
+        {
+          "b": 1,
+          "s": 0.13
+        }
+      ],
+      "sh": {
+        "3": 0.47,
+        "4": 0.398,
+        "1": 0.132
+      }
+    },
+    {
+      "name": "Brownsville",
+      "boro": "Brooklyn",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "East Flatbush-Erasmus",
+      "boro": "Brooklyn",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 4,
+          "s": 0.44
+        },
+        {
+          "b": 3,
+          "s": 0.41
+        },
+        {
+          "b": 1,
+          "s": 0.15
+        }
+      ],
+      "sh": {
+        "4": 0.44,
+        "3": 0.412,
+        "1": 0.148
+      }
+    },
+    {
+      "name": "East Flatbush-Farragut",
+      "boro": "Brooklyn",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "East Flatbush-Rugby",
+      "boro": "Brooklyn",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "East Flatbush-Remsen Village",
+      "boro": "Brooklyn",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Holy Cross Cemetery",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Flatlands",
+      "boro": "Brooklyn",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.59
+        },
+        {
+          "b": 7,
+          "s": 0.21
+        },
+        {
+          "b": 9,
+          "s": 0.07
+        }
+      ],
+      "sh": {
+        "3": 0.59,
+        "7": 0.211,
+        "9": 0.073,
+        "11": 0.067,
+        "13": 0.038,
+        "10": 0.021
+      }
+    },
+    {
+      "name": "Marine Park-Mill Basin-Bergen Beach",
+      "boro": "Brooklyn",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 12,
+          "s": 0.7
+        },
+        {
+          "b": 11,
+          "s": 0.1
+        },
+        {
+          "b": 10,
+          "s": 0.09
+        }
+      ],
+      "sh": {
+        "12": 0.701,
+        "11": 0.095,
+        "10": 0.089,
+        "9": 0.076,
+        "13": 0.04
+      }
+    },
+    {
+      "name": "Canarsie",
+      "boro": "Brooklyn",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Marine Park-Plumb Island",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "McGuire Fields",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Canarsie Park & Pier",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Prospect Park",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Barren Island-Floyd Bennett Field",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Jamaica Bay (West)",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Shirley Chisholm State Park",
+      "boro": "Brooklyn",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Mott Haven-Port Morris",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.64
+        },
+        {
+          "b": 7,
+          "s": 0.21
+        },
+        {
+          "b": 4,
+          "s": 0.14
+        }
+      ],
+      "sh": {
+        "3": 0.644,
+        "7": 0.214,
+        "4": 0.142
+      }
+    },
+    {
+      "name": "Melrose",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.61
+        },
+        {
+          "b": 7,
+          "s": 0.38
+        },
+        {
+          "b": 4,
+          "s": 0.01
+        }
+      ],
+      "sh": {
+        "3": 0.61,
+        "7": 0.383,
+        "4": 0.007
+      }
+    },
+    {
+      "name": "Hunts Point",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.56
+        },
+        {
+          "b": 7,
+          "s": 0.44
+        }
+      ],
+      "sh": {
+        "3": 0.564,
+        "7": 0.436
+      }
+    },
+    {
+      "name": "Longwood",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.63
+        },
+        {
+          "b": 7,
+          "s": 0.3
+        },
+        {
+          "b": 4,
+          "s": 0.07
+        }
+      ],
+      "sh": {
+        "3": 0.629,
+        "7": 0.301,
+        "4": 0.07
+      }
+    },
+    {
+      "name": "North & South Brother Islands",
+      "boro": "Bronx",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Morrisania",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Claremont Village-Claremont (East)",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Crotona Park East",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.74
+        },
+        {
+          "b": 7,
+          "s": 0.26
+        }
+      ],
+      "sh": {
+        "3": 0.738,
+        "7": 0.262
+      }
+    },
+    {
+      "name": "Crotona Park",
+      "boro": "Bronx",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Concourse-Concourse Village",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.77
+        },
+        {
+          "b": 4,
+          "s": 0.18
+        },
+        {
+          "b": 7,
+          "s": 0.04
+        }
+      ],
+      "sh": {
+        "3": 0.773,
+        "4": 0.185,
+        "7": 0.043
+      }
+    },
+    {
+      "name": "Highbridge",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Mount Eden-Claremont (West)",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Yankee Stadium-Macombs Dam Park",
+      "boro": "Bronx",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Claremont Park",
+      "boro": "Bronx",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "University Heights (South)-Morris Heights",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Mount Hope",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.89
+        },
+        {
+          "b": 7,
+          "s": 0.11
+        }
+      ],
+      "sh": {
+        "3": 0.895,
+        "7": 0.105
+      }
+    },
+    {
+      "name": "Fordham Heights",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.83
+        },
+        {
+          "b": 7,
+          "s": 0.17
+        }
+      ],
+      "sh": {
+        "3": 0.831,
+        "7": 0.169
+      }
+    },
+    {
+      "name": "West Farms",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.99
+        },
+        {
+          "b": 7,
+          "s": 0.01
+        }
+      ],
+      "sh": {
+        "3": 0.985,
+        "7": 0.015
+      }
+    },
+    {
+      "name": "Tremont",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Belmont",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.54
+        },
+        {
+          "b": 3,
+          "s": 0.46
+        }
+      ],
+      "sh": {
+        "7": 0.536,
+        "3": 0.464
+      }
+    },
+    {
+      "name": "University Heights (North)-Fordham",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.45
+        },
+        {
+          "b": 3,
+          "s": 0.41
+        },
+        {
+          "b": 4,
+          "s": 0.13
+        }
+      ],
+      "sh": {
+        "7": 0.452,
+        "3": 0.413,
+        "4": 0.135
+      }
+    },
+    {
+      "name": "Bedford Park",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.68
+        },
+        {
+          "b": 3,
+          "s": 0.26
+        },
+        {
+          "b": 9,
+          "s": 0.06
+        }
+      ],
+      "sh": {
+        "7": 0.681,
+        "3": 0.26,
+        "9": 0.058
+      }
+    },
+    {
+      "name": "Norwood",
+      "boro": "Bronx",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.85
+        },
+        {
+          "b": 3,
+          "s": 0.15
+        }
+      ],
+      "sh": {
+        "7": 0.854,
+        "3": 0.146
+      }
+    },
+    {
+      "name": "Kingsbridge Heights-Van Cortlandt Village",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.61
+        },
+        {
+          "b": 9,
+          "s": 0.3
+        },
+        {
+          "b": 3,
+          "s": 0.09
+        }
+      ],
+      "sh": {
+        "7": 0.609,
+        "9": 0.3,
+        "3": 0.091
+      }
+    },
+    {
+      "name": "Kingsbridge-Marble Hill",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.3
+        },
+        {
+          "b": 9,
+          "s": 0.26
+        },
+        {
+          "b": 4,
+          "s": 0.26
+        }
+      ],
+      "sh": {
+        "7": 0.298,
+        "9": 0.265,
+        "4": 0.262,
+        "3": 0.176
+      }
+    },
+    {
+      "name": "Riverdale-Spuyten Duyvil",
+      "boro": "Bronx",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 8,
+          "s": 0.41
+        },
+        {
+          "b": 6,
+          "s": 0.3
+        },
+        {
+          "b": 9,
+          "s": 0.19
+        }
+      ],
+      "sh": {
+        "8": 0.415,
+        "6": 0.304,
+        "9": 0.186,
+        "10": 0.096
+      }
+    },
+    {
+      "name": "Soundview-Bruckner-Bronx River",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.61
+        },
+        {
+          "b": 7,
+          "s": 0.38
+        },
+        {
+          "b": 4,
+          "s": 0
+        }
+      ],
+      "sh": {
+        "3": 0.61,
+        "7": 0.385,
+        "4": 0.003,
+        "9": 0.003
+      }
+    },
+    {
+      "name": "Soundview-Clason Point",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.56
+        },
+        {
+          "b": 7,
+          "s": 0.44
+        }
+      ],
+      "sh": {
+        "3": 0.564,
+        "7": 0.436
+      }
+    },
+    {
+      "name": "Castle Hill-Unionport",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.63
+        },
+        {
+          "b": 3,
+          "s": 0.28
+        },
+        {
+          "b": 4,
+          "s": 0.07
+        }
+      ],
+      "sh": {
+        "7": 0.626,
+        "3": 0.285,
+        "4": 0.075,
+        "10": 0.014
+      }
+    },
+    {
+      "name": "Parkchester",
+      "boro": "Bronx",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.66
+        },
+        {
+          "b": 7,
+          "s": 0.2
+        },
+        {
+          "b": 4,
+          "s": 0.14
+        }
+      ],
+      "sh": {
+        "3": 0.663,
+        "7": 0.2,
+        "4": 0.137
+      }
+    },
+    {
+      "name": "Soundview Park",
+      "boro": "Bronx",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Westchester Square",
+      "boro": "Bronx",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.86
+        },
+        {
+          "b": 9,
+          "s": 0.14
+        }
+      ],
+      "sh": {
+        "7": 0.857,
+        "9": 0.143
+      }
+    },
+    {
+      "name": "Throgs Neck-Schuylerville",
+      "boro": "Bronx",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 10,
+          "s": 0.41
+        },
+        {
+          "b": 11,
+          "s": 0.31
+        },
+        {
+          "b": 12,
+          "s": 0.18
+        }
+      ],
+      "sh": {
+        "10": 0.412,
+        "11": 0.311,
+        "12": 0.18,
+        "9": 0.053,
+        "3": 0.045
+      }
+    },
+    {
+      "name": "Pelham Bay-Country Club-City Island",
+      "boro": "Bronx",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.32
+        },
+        {
+          "b": 10,
+          "s": 0.27
+        },
+        {
+          "b": 9,
+          "s": 0.23
+        }
+      ],
+      "sh": {
+        "11": 0.321,
+        "10": 0.267,
+        "9": 0.227,
+        "12": 0.184
+      }
+    },
+    {
+      "name": "Co-op City",
+      "boro": "Bronx",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Hart Island",
+      "boro": "Bronx",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Ferry Point Park-St. Raymond Cemetery",
+      "boro": "Bronx",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Pelham Parkway-Van Nest",
+      "boro": "Bronx",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.86
+        },
+        {
+          "b": 9,
+          "s": 0.14
+        }
+      ],
+      "sh": {
+        "7": 0.861,
+        "9": 0.139
+      }
+    },
+    {
+      "name": "Morris Park",
+      "boro": "Bronx",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 10,
+          "s": 0.6
+        },
+        {
+          "b": 11,
+          "s": 0.22
+        },
+        {
+          "b": 9,
+          "s": 0.18
+        }
+      ],
+      "sh": {
+        "10": 0.602,
+        "11": 0.218,
+        "9": 0.18
+      }
+    },
+    {
+      "name": "Pelham Gardens",
+      "boro": "Bronx",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 10,
+          "s": 0.31
+        },
+        {
+          "b": 9,
+          "s": 0.27
+        },
+        {
+          "b": 3,
+          "s": 0.22
+        }
+      ],
+      "sh": {
+        "10": 0.308,
+        "9": 0.273,
+        "3": 0.222,
+        "7": 0.197
+      }
+    },
+    {
+      "name": "Allerton",
+      "boro": "Bronx",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.62
+        },
+        {
+          "b": 3,
+          "s": 0.38
+        }
+      ],
+      "sh": {
+        "7": 0.623,
+        "3": 0.377
+      }
+    },
+    {
+      "name": "Hutchinson Metro Center",
+      "boro": "Bronx",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Williamsbridge-Olinville",
+      "boro": "Bronx",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.95
+        },
+        {
+          "b": 9,
+          "s": 0.05
+        }
+      ],
+      "sh": {
+        "3": 0.952,
+        "9": 0.048
+      }
+    },
+    {
+      "name": "Eastchester-Edenwald-Baychester",
+      "boro": "Bronx",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.98
+        },
+        {
+          "b": 10,
+          "s": 0.02
+        }
+      ],
+      "sh": {
+        "3": 0.985,
+        "10": 0.015
+      }
+    },
+    {
+      "name": "Wakefield-Woodlawn",
+      "boro": "Bronx",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.8
+        },
+        {
+          "b": 11,
+          "s": 0.2
+        }
+      ],
+      "sh": {
+        "3": 0.801,
+        "11": 0.199
+      }
+    },
+    {
+      "name": "Woodlawn Cemetery",
+      "boro": "Bronx",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Van Cortlandt Park",
+      "boro": "Bronx",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Bronx Park",
+      "boro": "Bronx",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Pelham Bay Park",
+      "boro": "Bronx",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Financial District-Battery Park City",
+      "boro": "Manhattan",
+      "l": "Capitalist Corridor",
+      "mix": [
+        {
+          "b": 8,
+          "s": 0.83
+        },
+        {
+          "b": 6,
+          "s": 0.11
+        },
+        {
+          "b": 10,
+          "s": 0.06
+        }
+      ],
+      "sh": {
+        "8": 0.83,
+        "6": 0.113,
+        "10": 0.057
+      }
+    },
+    {
+      "name": "Tribeca-Civic Center",
+      "boro": "Manhattan",
+      "l": "Capitalist Corridor",
+      "mix": [
+        {
+          "b": 8,
+          "s": 0.63
+        },
+        {
+          "b": 5,
+          "s": 0.32
+        },
+        {
+          "b": 6,
+          "s": 0.05
+        }
+      ],
+      "sh": {
+        "8": 0.629,
+        "5": 0.317,
+        "6": 0.054
+      }
+    },
+    {
+      "name": "The Battery-Governors Island-Ellis Island-Liberty Island",
+      "boro": "Manhattan",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "SoHo-Little Italy-Hudson Square",
+      "boro": "Manhattan",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 5,
+          "s": 0.62
+        },
+        {
+          "b": 6,
+          "s": 0.3
+        },
+        {
+          "b": 8,
+          "s": 0.07
+        }
+      ],
+      "sh": {
+        "5": 0.618,
+        "6": 0.3,
+        "8": 0.071,
+        "2": 0.011
+      }
+    },
+    {
+      "name": "Greenwich Village",
+      "boro": "Manhattan",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 5,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "5": 1
+      }
+    },
+    {
+      "name": "West Village",
+      "boro": "Manhattan",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 5,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "5": 1
+      }
+    },
+    {
+      "name": "Chinatown-Two Bridges",
+      "boro": "Manhattan",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 6,
+          "s": 0.37
+        },
+        {
+          "b": 7,
+          "s": 0.25
+        },
+        {
+          "b": 9,
+          "s": 0.17
+        }
+      ],
+      "sh": {
+        "6": 0.369,
+        "7": 0.249,
+        "9": 0.168,
+        "8": 0.166,
+        "10": 0.048
+      }
+    },
+    {
+      "name": "Lower East Side",
+      "boro": "Manhattan",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 8,
+          "s": 0.35
+        },
+        {
+          "b": 6,
+          "s": 0.15
+        },
+        {
+          "b": 2,
+          "s": 0.14
+        }
+      ],
+      "sh": {
+        "8": 0.345,
+        "6": 0.148,
+        "2": 0.144,
+        "7": 0.135,
+        "9": 0.132,
+        "5": 0.037,
+        "4": 0.033,
+        "3": 0.026
+      }
+    },
+    {
+      "name": "East Village",
+      "boro": "Manhattan",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 2,
+          "s": 0.45
+        },
+        {
+          "b": 6,
+          "s": 0.22
+        },
+        {
+          "b": 5,
+          "s": 0.13
+        }
+      ],
+      "sh": {
+        "2": 0.451,
+        "6": 0.218,
+        "5": 0.133,
+        "7": 0.089,
+        "1": 0.054,
+        "8": 0.036,
+        "4": 0.019
+      }
+    },
+    {
+      "name": "Chelsea-Hudson Yards",
+      "boro": "Manhattan",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 5,
+          "s": 0.69
+        },
+        {
+          "b": 6,
+          "s": 0.3
+        },
+        {
+          "b": 4,
+          "s": 0.01
+        }
+      ],
+      "sh": {
+        "5": 0.686,
+        "6": 0.3,
+        "4": 0.014
+      }
+    },
+    {
+      "name": "Hell's Kitchen",
+      "boro": "Manhattan",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 5,
+          "s": 0.63
+        },
+        {
+          "b": 6,
+          "s": 0.37
+        }
+      ],
+      "sh": {
+        "5": 0.63,
+        "6": 0.37
+      }
+    },
+    {
+      "name": "Midtown South-Flatiron-Union Square",
+      "boro": "Manhattan",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 5,
+          "s": 0.52
+        },
+        {
+          "b": 8,
+          "s": 0.31
+        },
+        {
+          "b": 6,
+          "s": 0.17
+        }
+      ],
+      "sh": {
+        "5": 0.516,
+        "8": 0.312,
+        "6": 0.172
+      }
+    },
+    {
+      "name": "Midtown-Times Square",
+      "boro": "Manhattan",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 8,
+          "s": 0.85
+        },
+        {
+          "b": 6,
+          "s": 0.1
+        },
+        {
+          "b": 10,
+          "s": 0.05
+        }
+      ],
+      "sh": {
+        "8": 0.849,
+        "6": 0.097,
+        "10": 0.055,
+        "3": 0
+      }
+    },
+    {
+      "name": "Stuyvesant Town-Peter Cooper Village",
+      "boro": "Manhattan",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 6,
+          "s": 0.46
+        },
+        {
+          "b": 8,
+          "s": 0.42
+        },
+        {
+          "b": 5,
+          "s": 0.12
+        }
+      ],
+      "sh": {
+        "6": 0.458,
+        "8": 0.423,
+        "5": 0.118
+      }
+    },
+    {
+      "name": "Gramercy",
+      "boro": "Manhattan",
+      "l": "Capitalist Corridor",
+      "mix": [
+        {
+          "b": 5,
+          "s": 0.64
+        },
+        {
+          "b": 6,
+          "s": 0.19
+        },
+        {
+          "b": 8,
+          "s": 0.17
+        }
+      ],
+      "sh": {
+        "5": 0.637,
+        "6": 0.19,
+        "8": 0.173
+      }
+    },
+    {
+      "name": "Murray Hill-Kips Bay",
+      "boro": "Manhattan",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 8,
+          "s": 0.5
+        },
+        {
+          "b": 6,
+          "s": 0.36
+        },
+        {
+          "b": 5,
+          "s": 0.11
+        }
+      ],
+      "sh": {
+        "8": 0.5,
+        "6": 0.364,
+        "5": 0.112,
+        "7": 0.024,
+        "3": 0
+      }
+    },
+    {
+      "name": "East Midtown-Turtle Bay",
+      "boro": "Manhattan",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 8,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "8": 1
+      }
+    },
+    {
+      "name": "United Nations",
+      "boro": "Manhattan",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Upper West Side-Lincoln Square",
+      "boro": "Manhattan",
+      "l": "Capitalist Corridor",
+      "mix": [
+        {
+          "b": 5,
+          "s": 0.56
+        },
+        {
+          "b": 8,
+          "s": 0.37
+        },
+        {
+          "b": 6,
+          "s": 0.04
+        }
+      ],
+      "sh": {
+        "5": 0.557,
+        "8": 0.371,
+        "6": 0.037,
+        "4": 0.02,
+        "7": 0.015
+      }
+    },
+    {
+      "name": "Upper West Side (Central)",
+      "boro": "Manhattan",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 5,
+          "s": 0.96
+        },
+        {
+          "b": 6,
+          "s": 0.03
+        },
+        {
+          "b": 1,
+          "s": 0.01
+        }
+      ],
+      "sh": {
+        "5": 0.964,
+        "6": 0.027,
+        "1": 0.009
+      }
+    },
+    {
+      "name": "Upper West Side-Manhattan Valley",
+      "boro": "Manhattan",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 5,
+          "s": 0.5
+        },
+        {
+          "b": 2,
+          "s": 0.21
+        },
+        {
+          "b": 6,
+          "s": 0.13
+        }
+      ],
+      "sh": {
+        "5": 0.504,
+        "2": 0.214,
+        "6": 0.131,
+        "1": 0.086,
+        "4": 0.052,
+        "3": 0.014
+      }
+    },
+    {
+      "name": "Upper East Side-Lenox Hill-Roosevelt Island",
+      "boro": "Manhattan",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 8,
+          "s": 0.79
+        },
+        {
+          "b": 6,
+          "s": 0.19
+        },
+        {
+          "b": 5,
+          "s": 0.02
+        }
+      ],
+      "sh": {
+        "8": 0.788,
+        "6": 0.189,
+        "5": 0.023
+      }
+    },
+    {
+      "name": "Upper East Side-Carnegie Hill",
+      "boro": "Manhattan",
+      "l": "Capitalist Corridor",
+      "mix": [
+        {
+          "b": 8,
+          "s": 0.98
+        },
+        {
+          "b": 5,
+          "s": 0.02
+        }
+      ],
+      "sh": {
+        "8": 0.983,
+        "5": 0.017
+      }
+    },
+    {
+      "name": "Upper East Side-Yorkville",
+      "boro": "Manhattan",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 8,
+          "s": 0.77
+        },
+        {
+          "b": 6,
+          "s": 0.14
+        },
+        {
+          "b": 5,
+          "s": 0.03
+        }
+      ],
+      "sh": {
+        "8": 0.769,
+        "6": 0.145,
+        "5": 0.033,
+        "7": 0.022,
+        "9": 0.02,
+        "4": 0.011
+      }
+    },
+    {
+      "name": "Morningside Heights",
+      "boro": "Manhattan",
+      "l": "No Kings Marchers",
+      "mix": [
+        {
+          "b": 2,
+          "s": 0.46
+        },
+        {
+          "b": 5,
+          "s": 0.34
+        },
+        {
+          "b": 4,
+          "s": 0.09
+        }
+      ],
+      "sh": {
+        "2": 0.459,
+        "5": 0.338,
+        "4": 0.095,
+        "1": 0.059,
+        "3": 0.05
+      }
+    },
+    {
+      "name": "Manhattanville-West Harlem",
+      "boro": "Manhattan",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 4,
+          "s": 0.6
+        },
+        {
+          "b": 1,
+          "s": 0.33
+        },
+        {
+          "b": 3,
+          "s": 0.06
+        }
+      ],
+      "sh": {
+        "4": 0.604,
+        "1": 0.333,
+        "3": 0.064
+      }
+    },
+    {
+      "name": "Hamilton Heights-Sugar Hill",
+      "boro": "Manhattan",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 4,
+          "s": 0.51
+        },
+        {
+          "b": 1,
+          "s": 0.49
+        }
+      ],
+      "sh": {
+        "4": 0.513,
+        "1": 0.487
+      }
+    },
+    {
+      "name": "Harlem (South)",
+      "boro": "Manhattan",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 1,
+          "s": 0.73
+        },
+        {
+          "b": 4,
+          "s": 0.21
+        },
+        {
+          "b": 3,
+          "s": 0.05
+        }
+      ],
+      "sh": {
+        "1": 0.732,
+        "4": 0.215,
+        "3": 0.053
+      }
+    },
+    {
+      "name": "Harlem (North)",
+      "boro": "Manhattan",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 4,
+          "s": 0.69
+        },
+        {
+          "b": 3,
+          "s": 0.29
+        },
+        {
+          "b": 1,
+          "s": 0.02
+        }
+      ],
+      "sh": {
+        "4": 0.692,
+        "3": 0.287,
+        "1": 0.021
+      }
+    },
+    {
+      "name": "East Harlem (South)",
+      "boro": "Manhattan",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 4,
+          "s": 0.39
+        },
+        {
+          "b": 6,
+          "s": 0.18
+        },
+        {
+          "b": 3,
+          "s": 0.17
+        }
+      ],
+      "sh": {
+        "4": 0.388,
+        "6": 0.183,
+        "3": 0.171,
+        "7": 0.089,
+        "1": 0.077,
+        "8": 0.048,
+        "9": 0.044
+      }
+    },
+    {
+      "name": "East Harlem (North)",
+      "boro": "Manhattan",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 4,
+          "s": 0.61
+        },
+        {
+          "b": 3,
+          "s": 0.29
+        },
+        {
+          "b": 1,
+          "s": 0.06
+        }
+      ],
+      "sh": {
+        "4": 0.611,
+        "3": 0.291,
+        "1": 0.061,
+        "6": 0.037
+      }
+    },
+    {
+      "name": "Randall's Island",
+      "boro": "Manhattan",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Washington Heights (South)",
+      "boro": "Manhattan",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 4,
+          "s": 0.64
+        },
+        {
+          "b": 1,
+          "s": 0.21
+        },
+        {
+          "b": 2,
+          "s": 0.07
+        }
+      ],
+      "sh": {
+        "4": 0.637,
+        "1": 0.212,
+        "2": 0.069,
+        "7": 0.054,
+        "6": 0.023,
+        "3": 0.005
+      }
+    },
+    {
+      "name": "Washington Heights (North)",
+      "boro": "Manhattan",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 5,
+          "s": 0.33
+        },
+        {
+          "b": 4,
+          "s": 0.32
+        },
+        {
+          "b": 6,
+          "s": 0.19
+        }
+      ],
+      "sh": {
+        "5": 0.331,
+        "4": 0.317,
+        "6": 0.187,
+        "1": 0.069,
+        "2": 0.058,
+        "7": 0.038
+      }
+    },
+    {
+      "name": "Inwood",
+      "boro": "Manhattan",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 4,
+          "s": 0.37
+        },
+        {
+          "b": 2,
+          "s": 0.2
+        },
+        {
+          "b": 5,
+          "s": 0.15
+        }
+      ],
+      "sh": {
+        "4": 0.374,
+        "2": 0.197,
+        "5": 0.148,
+        "6": 0.107,
+        "1": 0.087,
+        "3": 0.045,
+        "7": 0.043
+      }
+    },
+    {
+      "name": "Highbridge Park",
+      "boro": "Manhattan",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Inwood Hill Park",
+      "boro": "Manhattan",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Central Park",
+      "boro": "Manhattan",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Astoria (North)-Ditmars-Steinway",
+      "boro": "Queens",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 6,
+          "s": 0.6
+        },
+        {
+          "b": 10,
+          "s": 0.22
+        },
+        {
+          "b": 9,
+          "s": 0.14
+        }
+      ],
+      "sh": {
+        "6": 0.598,
+        "10": 0.217,
+        "9": 0.14,
+        "8": 0.045
+      }
+    },
+    {
+      "name": "Old Astoria-Hallets Point",
+      "boro": "Queens",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 6,
+          "s": 0.64
+        },
+        {
+          "b": 7,
+          "s": 0.15
+        },
+        {
+          "b": 9,
+          "s": 0.13
+        }
+      ],
+      "sh": {
+        "6": 0.64,
+        "7": 0.146,
+        "9": 0.133,
+        "3": 0.081
+      }
+    },
+    {
+      "name": "Astoria (Central)",
+      "boro": "Queens",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 6,
+          "s": 1
+        },
+        {
+          "b": 2,
+          "s": 0
+        }
+      ],
+      "sh": {
+        "6": 0.997,
+        "2": 0.003
+      }
+    },
+    {
+      "name": "Astoria (East)-Woodside (North)",
+      "boro": "Queens",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 6,
+          "s": 0.59
+        },
+        {
+          "b": 9,
+          "s": 0.32
+        },
+        {
+          "b": 7,
+          "s": 0.09
+        }
+      ],
+      "sh": {
+        "6": 0.589,
+        "9": 0.319,
+        "7": 0.092
+      }
+    },
+    {
+      "name": "Queensbridge-Ravenswood-Dutch Kills",
+      "boro": "Queens",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 6,
+          "s": 0.44
+        },
+        {
+          "b": 3,
+          "s": 0.28
+        },
+        {
+          "b": 8,
+          "s": 0.16
+        }
+      ],
+      "sh": {
+        "6": 0.445,
+        "3": 0.279,
+        "8": 0.155,
+        "7": 0.069,
+        "9": 0.043,
+        "4": 0.01
+      }
+    },
+    {
+      "name": "Rikers Island",
+      "boro": "Bronx",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Sunnyside Yards (North)",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "St. Michael's Cemetery",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Astoria Park",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Long Island City-Hunters Point",
+      "boro": "Queens",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 6,
+          "s": 0.94
+        },
+        {
+          "b": 5,
+          "s": 0.06
+        },
+        {
+          "b": 3,
+          "s": 0
+        }
+      ],
+      "sh": {
+        "6": 0.938,
+        "5": 0.061,
+        "3": 0.001
+      }
+    },
+    {
+      "name": "Sunnyside",
+      "boro": "Queens",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 6,
+          "s": 0.84
+        },
+        {
+          "b": 9,
+          "s": 0.09
+        },
+        {
+          "b": 7,
+          "s": 0.04
+        }
+      ],
+      "sh": {
+        "6": 0.838,
+        "9": 0.09,
+        "7": 0.04,
+        "8": 0.033
+      }
+    },
+    {
+      "name": "Woodside",
+      "boro": "Queens",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 10,
+          "s": 0.27
+        },
+        {
+          "b": 7,
+          "s": 0.22
+        },
+        {
+          "b": 6,
+          "s": 0.22
+        }
+      ],
+      "sh": {
+        "10": 0.271,
+        "7": 0.22,
+        "6": 0.218,
+        "9": 0.175,
+        "8": 0.115,
+        "3": 0.001
+      }
+    },
+    {
+      "name": "Sunnyside Yards (South)",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Calvary & Mount Zion Cemeteries",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Jackson Heights",
+      "boro": "Queens",
+      "l": "Commie Corridor Jr.",
+      "mix": [
+        {
+          "b": 6,
+          "s": 0.51
+        },
+        {
+          "b": 9,
+          "s": 0.22
+        },
+        {
+          "b": 7,
+          "s": 0.12
+        }
+      ],
+      "sh": {
+        "6": 0.507,
+        "9": 0.222,
+        "7": 0.121,
+        "5": 0.096,
+        "4": 0.039,
+        "10": 0.016
+      }
+    },
+    {
+      "name": "East Elmhurst",
+      "boro": "Queens",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.78
+        },
+        {
+          "b": 9,
+          "s": 0.1
+        },
+        {
+          "b": 10,
+          "s": 0.07
+        }
+      ],
+      "sh": {
+        "7": 0.782,
+        "9": 0.096,
+        "10": 0.07,
+        "3": 0.052
+      }
+    },
+    {
+      "name": "North Corona",
+      "boro": "Queens",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.9
+        },
+        {
+          "b": 9,
+          "s": 0.1
+        }
+      ],
+      "sh": {
+        "7": 0.902,
+        "9": 0.098
+      }
+    },
+    {
+      "name": "Elmhurst",
+      "boro": "Queens",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 9,
+          "s": 0.46
+        },
+        {
+          "b": 7,
+          "s": 0.41
+        },
+        {
+          "b": 10,
+          "s": 0.06
+        }
+      ],
+      "sh": {
+        "9": 0.458,
+        "7": 0.409,
+        "10": 0.064,
+        "4": 0.039,
+        "6": 0.03
+      }
+    },
+    {
+      "name": "Corona",
+      "boro": "Queens",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.56
+        },
+        {
+          "b": 3,
+          "s": 0.32
+        },
+        {
+          "b": 9,
+          "s": 0.12
+        }
+      ],
+      "sh": {
+        "7": 0.563,
+        "3": 0.318,
+        "9": 0.118
+      }
+    },
+    {
+      "name": "Maspeth",
+      "boro": "Queens",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.62
+        },
+        {
+          "b": 10,
+          "s": 0.24
+        },
+        {
+          "b": 9,
+          "s": 0.07
+        }
+      ],
+      "sh": {
+        "11": 0.622,
+        "10": 0.235,
+        "9": 0.073,
+        "12": 0.07,
+        "3": 0
+      }
+    },
+    {
+      "name": "Ridgewood",
+      "boro": "Queens",
+      "l": "Commie Corridor Sr.",
+      "mix": [
+        {
+          "b": 6,
+          "s": 0.5
+        },
+        {
+          "b": 10,
+          "s": 0.19
+        },
+        {
+          "b": 1,
+          "s": 0.18
+        }
+      ],
+      "sh": {
+        "6": 0.504,
+        "10": 0.193,
+        "1": 0.185,
+        "9": 0.118
+      }
+    },
+    {
+      "name": "Glendale",
+      "boro": "Queens",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.59
+        },
+        {
+          "b": 10,
+          "s": 0.24
+        },
+        {
+          "b": 12,
+          "s": 0.09
+        }
+      ],
+      "sh": {
+        "11": 0.589,
+        "10": 0.239,
+        "12": 0.093,
+        "9": 0.08
+      }
+    },
+    {
+      "name": "Middle Village",
+      "boro": "Queens",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.57
+        },
+        {
+          "b": 12,
+          "s": 0.39
+        },
+        {
+          "b": 9,
+          "s": 0.04
+        }
+      ],
+      "sh": {
+        "11": 0.567,
+        "12": 0.391,
+        "9": 0.042
+      }
+    },
+    {
+      "name": "Mount Olivet & All Faiths Cemeteries",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Middle Village Cemetery",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "St. John Cemetery",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Highland Park-Cypress Hills Cemeteries (North)",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Rego Park",
+      "boro": "Queens",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 9,
+          "s": 0.64
+        },
+        {
+          "b": 10,
+          "s": 0.36
+        },
+        {
+          "b": 7,
+          "s": 0.01
+        }
+      ],
+      "sh": {
+        "9": 0.635,
+        "10": 0.356,
+        "7": 0.008
+      }
+    },
+    {
+      "name": "Forest Hills",
+      "boro": "Queens",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 8,
+          "s": 0.6
+        },
+        {
+          "b": 10,
+          "s": 0.24
+        },
+        {
+          "b": 9,
+          "s": 0.12
+        }
+      ],
+      "sh": {
+        "8": 0.605,
+        "10": 0.243,
+        "9": 0.125,
+        "11": 0.019,
+        "7": 0.008
+      }
+    },
+    {
+      "name": "College Point",
+      "boro": "Queens",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 10,
+          "s": 0.7
+        },
+        {
+          "b": 11,
+          "s": 0.18
+        },
+        {
+          "b": 12,
+          "s": 0.12
+        }
+      ],
+      "sh": {
+        "10": 0.696,
+        "11": 0.181,
+        "12": 0.123
+      }
+    },
+    {
+      "name": "Whitestone-Beechhurst",
+      "boro": "Queens",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.7
+        },
+        {
+          "b": 12,
+          "s": 0.3
+        }
+      ],
+      "sh": {
+        "11": 0.698,
+        "12": 0.302
+      }
+    },
+    {
+      "name": "Bay Terrace-Clearview",
+      "boro": "Queens",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 10,
+          "s": 0.61
+        },
+        {
+          "b": 11,
+          "s": 0.39
+        }
+      ],
+      "sh": {
+        "10": 0.606,
+        "11": 0.394
+      }
+    },
+    {
+      "name": "Murray Hill-Broadway Flushing",
+      "boro": "Queens",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.41
+        },
+        {
+          "b": 10,
+          "s": 0.33
+        },
+        {
+          "b": 9,
+          "s": 0.19
+        }
+      ],
+      "sh": {
+        "11": 0.415,
+        "10": 0.327,
+        "9": 0.189,
+        "12": 0.068,
+        "7": 0.001
+      }
+    },
+    {
+      "name": "East Flushing",
+      "boro": "Queens",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 9,
+          "s": 0.45
+        },
+        {
+          "b": 10,
+          "s": 0.41
+        },
+        {
+          "b": 11,
+          "s": 0.14
+        }
+      ],
+      "sh": {
+        "9": 0.45,
+        "10": 0.412,
+        "11": 0.138
+      }
+    },
+    {
+      "name": "Queensboro Hill",
+      "boro": "Queens",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 10,
+          "s": 0.84
+        },
+        {
+          "b": 9,
+          "s": 0.16
+        }
+      ],
+      "sh": {
+        "10": 0.836,
+        "9": 0.164
+      }
+    },
+    {
+      "name": "Flushing-Willets Point",
+      "boro": "Queens",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 9,
+          "s": 0.65
+        },
+        {
+          "b": 7,
+          "s": 0.22
+        },
+        {
+          "b": 10,
+          "s": 0.14
+        }
+      ],
+      "sh": {
+        "9": 0.648,
+        "7": 0.216,
+        "10": 0.136,
+        "3": 0
+      }
+    },
+    {
+      "name": "Fort Totten",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Kissena Park",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Kew Gardens Hills",
+      "boro": "Queens",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 12,
+          "s": 0.28
+        },
+        {
+          "b": 10,
+          "s": 0.24
+        },
+        {
+          "b": 13,
+          "s": 0.2
+        }
+      ],
+      "sh": {
+        "12": 0.276,
+        "10": 0.241,
+        "13": 0.201,
+        "11": 0.145,
+        "9": 0.136
+      }
+    },
+    {
+      "name": "Pomonok-Electchester-Hillcrest",
+      "boro": "Queens",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 9,
+          "s": 0.69
+        },
+        {
+          "b": 11,
+          "s": 0.17
+        },
+        {
+          "b": 7,
+          "s": 0.11
+        }
+      ],
+      "sh": {
+        "9": 0.69,
+        "11": 0.169,
+        "7": 0.111,
+        "10": 0.029
+      }
+    },
+    {
+      "name": "Fresh Meadows-Utopia",
+      "boro": "Queens",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.46
+        },
+        {
+          "b": 9,
+          "s": 0.34
+        },
+        {
+          "b": 10,
+          "s": 0.2
+        }
+      ],
+      "sh": {
+        "11": 0.464,
+        "9": 0.339,
+        "10": 0.197
+      }
+    },
+    {
+      "name": "Jamaica Estates-Holliswood",
+      "boro": "Queens",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.41
+        },
+        {
+          "b": 3,
+          "s": 0.15
+        },
+        {
+          "b": 9,
+          "s": 0.14
+        }
+      ],
+      "sh": {
+        "7": 0.413,
+        "3": 0.149,
+        "9": 0.141,
+        "12": 0.128,
+        "10": 0.123,
+        "11": 0.045
+      }
+    },
+    {
+      "name": "Jamaica Hills-Briarwood",
+      "boro": "Queens",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 9,
+          "s": 0.48
+        },
+        {
+          "b": 7,
+          "s": 0.47
+        },
+        {
+          "b": 4,
+          "s": 0.03
+        }
+      ],
+      "sh": {
+        "9": 0.478,
+        "7": 0.468,
+        "4": 0.032,
+        "10": 0.021
+      }
+    },
+    {
+      "name": "Mount Hebron & Cedar Grove Cemeteries",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Cunningham Park",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Kew Gardens",
+      "boro": "Queens",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 9,
+          "s": 0.36
+        },
+        {
+          "b": 8,
+          "s": 0.31
+        },
+        {
+          "b": 10,
+          "s": 0.27
+        }
+      ],
+      "sh": {
+        "9": 0.363,
+        "8": 0.312,
+        "10": 0.268,
+        "11": 0.057
+      }
+    },
+    {
+      "name": "Richmond Hill",
+      "boro": "Queens",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 9,
+          "s": 0.38
+        },
+        {
+          "b": 7,
+          "s": 0.31
+        },
+        {
+          "b": 10,
+          "s": 0.25
+        }
+      ],
+      "sh": {
+        "9": 0.376,
+        "7": 0.308,
+        "10": 0.25,
+        "11": 0.066
+      }
+    },
+    {
+      "name": "South Richmond Hill",
+      "boro": "Queens",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 7,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "7": 1
+      }
+    },
+    {
+      "name": "Ozone Park (North)",
+      "boro": "Queens",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 9,
+          "s": 0.59
+        },
+        {
+          "b": 7,
+          "s": 0.41
+        }
+      ],
+      "sh": {
+        "9": 0.59,
+        "7": 0.41
+      }
+    },
+    {
+      "name": "Woodhaven",
+      "boro": "Queens",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 9,
+          "s": 0.75
+        },
+        {
+          "b": 10,
+          "s": 0.14
+        },
+        {
+          "b": 7,
+          "s": 0.11
+        }
+      ],
+      "sh": {
+        "9": 0.752,
+        "10": 0.136,
+        "7": 0.112
+      }
+    },
+    {
+      "name": "South Ozone Park",
+      "boro": "Queens",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 7,
+          "s": 0.54
+        },
+        {
+          "b": 3,
+          "s": 0.27
+        },
+        {
+          "b": 9,
+          "s": 0.19
+        }
+      ],
+      "sh": {
+        "7": 0.544,
+        "3": 0.269,
+        "9": 0.187
+      }
+    },
+    {
+      "name": "Ozone Park",
+      "boro": "Queens",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 10,
+          "s": 0.56
+        },
+        {
+          "b": 9,
+          "s": 0.2
+        },
+        {
+          "b": 11,
+          "s": 0.13
+        }
+      ],
+      "sh": {
+        "10": 0.56,
+        "9": 0.198,
+        "11": 0.127,
+        "7": 0.115
+      }
+    },
+    {
+      "name": "Howard Beach-Lindenwood",
+      "boro": "Queens",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 12,
+          "s": 0.63
+        },
+        {
+          "b": 10,
+          "s": 0.3
+        },
+        {
+          "b": 11,
+          "s": 0.07
+        }
+      ],
+      "sh": {
+        "12": 0.625,
+        "10": 0.303,
+        "11": 0.07,
+        "9": 0.001
+      }
+    },
+    {
+      "name": "Spring Creek Park",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Auburndale",
+      "boro": "Queens",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.55
+        },
+        {
+          "b": 10,
+          "s": 0.45
+        }
+      ],
+      "sh": {
+        "11": 0.552,
+        "10": 0.448
+      }
+    },
+    {
+      "name": "Bayside",
+      "boro": "Queens",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.55
+        },
+        {
+          "b": 10,
+          "s": 0.45
+        }
+      ],
+      "sh": {
+        "11": 0.552,
+        "10": 0.448
+      }
+    },
+    {
+      "name": "Douglaston-Little Neck",
+      "boro": "Queens",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 10,
+          "s": 0.59
+        },
+        {
+          "b": 11,
+          "s": 0.41
+        }
+      ],
+      "sh": {
+        "10": 0.592,
+        "11": 0.408
+      }
+    },
+    {
+      "name": "Oakland Gardens-Hollis Hills",
+      "boro": "Queens",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 10,
+          "s": 0.92
+        },
+        {
+          "b": 9,
+          "s": 0.06
+        },
+        {
+          "b": 11,
+          "s": 0.02
+        }
+      ],
+      "sh": {
+        "10": 0.924,
+        "9": 0.059,
+        "11": 0.017
+      }
+    },
+    {
+      "name": "Alley Pond Park",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Jamaica",
+      "boro": "Queens",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.49
+        },
+        {
+          "b": 7,
+          "s": 0.46
+        },
+        {
+          "b": 4,
+          "s": 0.05
+        }
+      ],
+      "sh": {
+        "3": 0.487,
+        "7": 0.459,
+        "4": 0.054
+      }
+    },
+    {
+      "name": "South Jamaica",
+      "boro": "Queens",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Baisley Park",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Springfield Gardens (North)-Rochdale Village",
+      "boro": "Queens",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "St. Albans",
+      "boro": "Queens",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Hollis",
+      "boro": "Queens",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.55
+        },
+        {
+          "b": 7,
+          "s": 0.45
+        }
+      ],
+      "sh": {
+        "3": 0.548,
+        "7": 0.452
+      }
+    },
+    {
+      "name": "Glen Oaks-Floral Park-New Hyde Park",
+      "boro": "Queens",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 10,
+          "s": 0.75
+        },
+        {
+          "b": 8,
+          "s": 0.2
+        },
+        {
+          "b": 9,
+          "s": 0.04
+        }
+      ],
+      "sh": {
+        "10": 0.754,
+        "8": 0.205,
+        "9": 0.041
+      }
+    },
+    {
+      "name": "Bellerose",
+      "boro": "Queens",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 10,
+          "s": 0.62
+        },
+        {
+          "b": 9,
+          "s": 0.36
+        },
+        {
+          "b": 3,
+          "s": 0.01
+        }
+      ],
+      "sh": {
+        "10": 0.62,
+        "9": 0.364,
+        "3": 0.013,
+        "7": 0.003
+      }
+    },
+    {
+      "name": "Queens Village",
+      "boro": "Queens",
+      "l": "Open Doors",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.48
+        },
+        {
+          "b": 7,
+          "s": 0.33
+        },
+        {
+          "b": 9,
+          "s": 0.19
+        }
+      ],
+      "sh": {
+        "3": 0.481,
+        "7": 0.334,
+        "9": 0.185
+      }
+    },
+    {
+      "name": "Cambria Heights",
+      "boro": "Queens",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Laurelton",
+      "boro": "Queens",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Springfield Gardens (South)-Brookville",
+      "boro": "Queens",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Rosedale",
+      "boro": "Queens",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "3": 1
+      }
+    },
+    {
+      "name": "Montefiore Cemetery",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Far Rockaway-Bayswater",
+      "boro": "Queens",
+      "l": "Anti-Commie Corridor",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.36
+        },
+        {
+          "b": 11,
+          "s": 0.26
+        },
+        {
+          "b": 13,
+          "s": 0.14
+        }
+      ],
+      "sh": {
+        "3": 0.362,
+        "11": 0.26,
+        "13": 0.139,
+        "9": 0.103,
+        "7": 0.073,
+        "12": 0.063
+      }
+    },
+    {
+      "name": "Rockaway Beach-Arverne-Edgemere",
+      "boro": "Queens",
+      "l": "Black Belt",
+      "mix": [
+        {
+          "b": 3,
+          "s": 0.44
+        },
+        {
+          "b": 9,
+          "s": 0.38
+        },
+        {
+          "b": 10,
+          "s": 0.14
+        }
+      ],
+      "sh": {
+        "3": 0.443,
+        "9": 0.376,
+        "10": 0.145,
+        "7": 0.036
+      }
+    },
+    {
+      "name": "Breezy Point-Belle Harbor-Rockaway Park-Broad Channel",
+      "boro": "Queens",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 12,
+          "s": 0.84
+        },
+        {
+          "b": 11,
+          "s": 0.11
+        },
+        {
+          "b": 10,
+          "s": 0.06
+        }
+      ],
+      "sh": {
+        "12": 0.837,
+        "11": 0.106,
+        "10": 0.057
+      }
+    },
+    {
+      "name": "Rockaway Community Park",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "LaGuardia Airport",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Flushing Meadows-Corona Park",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Forest Park",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "John F. Kennedy International Airport",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Jamaica Bay (East)",
+      "boro": "Queens",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Jacob Riis Park-Fort Tilden-Breezy Point Tip",
+      "boro": "Queens",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 12,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "12": 1
+      }
+    },
+    {
+      "name": "St. George-New Brighton",
+      "boro": "Staten Island",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 9,
+          "s": 0.41
+        },
+        {
+          "b": 7,
+          "s": 0.4
+        },
+        {
+          "b": 8,
+          "s": 0.19
+        }
+      ],
+      "sh": {
+        "9": 0.407,
+        "7": 0.399,
+        "8": 0.194
+      }
+    },
+    {
+      "name": "Tompkinsville-Stapleton-Clifton-Fox Hills",
+      "boro": "Staten Island",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 9,
+          "s": 0.63
+        },
+        {
+          "b": 7,
+          "s": 0.27
+        },
+        {
+          "b": 3,
+          "s": 0.1
+        }
+      ],
+      "sh": {
+        "9": 0.629,
+        "7": 0.271,
+        "3": 0.1
+      }
+    },
+    {
+      "name": "Rosebank-Shore Acres-Park Hill",
+      "boro": "Staten Island",
+      "l": "Swing States",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.39
+        },
+        {
+          "b": 10,
+          "s": 0.32
+        },
+        {
+          "b": 7,
+          "s": 0.1
+        }
+      ],
+      "sh": {
+        "11": 0.389,
+        "10": 0.317,
+        "7": 0.103,
+        "3": 0.097,
+        "9": 0.095
+      }
+    },
+    {
+      "name": "West New Brighton-Silver Lake-Grymes Hill",
+      "boro": "Staten Island",
+      "l": "MSNBC Viewers",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.41
+        },
+        {
+          "b": 10,
+          "s": 0.32
+        },
+        {
+          "b": 12,
+          "s": 0.19
+        }
+      ],
+      "sh": {
+        "11": 0.415,
+        "10": 0.324,
+        "12": 0.194,
+        "7": 0.067
+      }
+    },
+    {
+      "name": "Westerleigh-Castleton Corners",
+      "boro": "Staten Island",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 12,
+          "s": 0.7
+        },
+        {
+          "b": 11,
+          "s": 0.3
+        }
+      ],
+      "sh": {
+        "12": 0.704,
+        "11": 0.296
+      }
+    },
+    {
+      "name": "Port Richmond",
+      "boro": "Staten Island",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 10,
+          "s": 0.39
+        },
+        {
+          "b": 9,
+          "s": 0.37
+        },
+        {
+          "b": 7,
+          "s": 0.24
+        }
+      ],
+      "sh": {
+        "10": 0.386,
+        "9": 0.372,
+        "7": 0.241
+      }
+    },
+    {
+      "name": "Mariner's Harbor-Arlington-Graniteville",
+      "boro": "Staten Island",
+      "l": "The Forgotten People",
+      "mix": [
+        {
+          "b": 9,
+          "s": 0.41
+        },
+        {
+          "b": 7,
+          "s": 0.3
+        },
+        {
+          "b": 10,
+          "s": 0.25
+        }
+      ],
+      "sh": {
+        "9": 0.408,
+        "7": 0.302,
+        "10": 0.252,
+        "3": 0.037
+      }
+    },
+    {
+      "name": "Snug Harbor",
+      "boro": "Staten Island",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Grasmere-Arrochar-South Beach-Dongan Hills",
+      "boro": "Staten Island",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.57
+        },
+        {
+          "b": 12,
+          "s": 0.35
+        },
+        {
+          "b": 10,
+          "s": 0.08
+        }
+      ],
+      "sh": {
+        "11": 0.575,
+        "12": 0.35,
+        "10": 0.076
+      }
+    },
+    {
+      "name": "New Dorp-Midland Beach",
+      "boro": "Staten Island",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 12,
+          "s": 0.85
+        },
+        {
+          "b": 11,
+          "s": 0.15
+        }
+      ],
+      "sh": {
+        "12": 0.853,
+        "11": 0.147
+      }
+    },
+    {
+      "name": "Todt Hill-Emerson Hill-Lighthouse Hill-Manor Heights",
+      "boro": "Staten Island",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 12,
+          "s": 0.62
+        },
+        {
+          "b": 11,
+          "s": 0.35
+        },
+        {
+          "b": 7,
+          "s": 0.03
+        }
+      ],
+      "sh": {
+        "12": 0.624,
+        "11": 0.35,
+        "7": 0.025
+      }
+    },
+    {
+      "name": "New Springville-Willowbrook-Bulls Head-Travis",
+      "boro": "Staten Island",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 11,
+          "s": 0.7
+        },
+        {
+          "b": 12,
+          "s": 0.25
+        },
+        {
+          "b": 10,
+          "s": 0.04
+        }
+      ],
+      "sh": {
+        "11": 0.702,
+        "12": 0.253,
+        "10": 0.045
+      }
+    },
+    {
+      "name": "Freshkills Park (North)",
+      "boro": "Staten Island",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Oakwood-Richmondtown",
+      "boro": "Staten Island",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 12,
+          "s": 0.91
+        },
+        {
+          "b": 10,
+          "s": 0.09
+        }
+      ],
+      "sh": {
+        "12": 0.909,
+        "10": 0.091
+      }
+    },
+    {
+      "name": "Great Kills-Eltingville",
+      "boro": "Staten Island",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 12,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "12": 1
+      }
+    },
+    {
+      "name": "Arden Heights-Rossville",
+      "boro": "Staten Island",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 12,
+          "s": 0.84
+        },
+        {
+          "b": 11,
+          "s": 0.16
+        }
+      ],
+      "sh": {
+        "12": 0.836,
+        "11": 0.164
+      }
+    },
+    {
+      "name": "Annadale-Huguenot-Prince's Bay-Woodrow",
+      "boro": "Staten Island",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 12,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "12": 1
+      }
+    },
+    {
+      "name": "Tottenville-Charleston",
+      "boro": "Staten Island",
+      "l": "Bunker's Descendents",
+      "mix": [
+        {
+          "b": 12,
+          "s": 1
+        }
+      ],
+      "sh": {
+        "12": 1
+      }
+    },
+    {
+      "name": "Freshkills Park (South)",
+      "boro": "Staten Island",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Fort Wadsworth",
+      "boro": "Staten Island",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Hoffman & Swinburne Islands",
+      "boro": "Staten Island",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Miller Field",
+      "boro": "Staten Island",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    },
+    {
+      "name": "Great Kills Park",
+      "boro": "Staten Island",
+      "l": "N/A",
+      "mix": [],
+      "sh": {}
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+---
+title: "New York City's voting blocs: Lange and the BBMM"
+toc: false
+page-layout: full
+# Stand-alone page, not linked from the site menus; kept out of search and the sitemap (scripts/unlist_hidden_pages.py).
+# Data: Local.Political.Data code/nyc_lange/ (01_digitize.R digitizes Lange's map onto 2020 NTAs; 03_page_data.R writes
+# files/nyc-lange-blocs/). Right map: the 2% NYC blocs (EM, zeta = 1, K = 13), recoloured with Lange's palette.
+search: false
+---
+
+```{=html}
+<div class="nyl-wrap">
+  <div class="nyl-col">
+    <h2 class="nyl-head">Eleven blocs <span>Lange, by neighbourhood</span></h2>
+    <div class="nyl-map" id="nyl-map-l" role="img" aria-label="New York City's neighbourhoods in Lange's eleven voting blocs"></div>
+    <div class="nyl-legend" id="nyl-legend-l"></div>
+  </div>
+  <div class="nyl-col">
+    <h2 class="nyl-head">Thirteen blocs <span>BBMM, by election district</span></h2>
+    <div class="nyl-map" id="nyl-map-b" role="img" aria-label="New York City's election districts in thirteen BBMM voting blocs, in Lange's colours"></div>
+    <div class="nyl-legend" id="nyl-legend-b"></div>
+  </div>
+</div>
+<h2 class="nyl-head nyl-xhead">Where each Lange bloc's voters fall among the thirteen</h2>
+<div class="nyl-xt" id="nyl-xt"></div>
+<p class="nyl-note">Lange's map digitized onto New York City's 2020 neighbourhood tabulation areas. BBMM blocs fitted to 30 ballot
+measures, 2014&ndash;2024 (EM, &zeta; = 1, K = 13); each takes the colour of the Lange bloc it overlaps most, and the two left over
+a lighter or darker shade of their nearest one. Blocs ordered by Harris 2024 share, most Democratic first. Shares are ballot-weighted.</p>
+<div class="nyl-tip" id="nyl-tip" hidden></div>
+```
+
+```{=html}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+(() => {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const fmt = n => n.toLocaleString("en-US");
+  const ink = hex => { const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+    return c.reduce((s, x, i) => s + [0.2126, 0.7152, 0.0722][i] * x ** 2.2, 0) > 0.36 ? "#111" : "#fff"; };
+  const NA_FILL = "#ececec", tip = document.getElementById("nyl-tip");
+  const edLabel = id => { const m = /NYC_(\d\d)(\d\d\d)/.exec(id); return m ? `Assembly District ${+m[1]}, ED ${m[2]}` : id; };
+
+  Promise.all(["blocs.json", "ntas.geojson", "eds.geojson"].map(f => d3.json("../files/nyc-lange-blocs/" + f))).then(([B, ntaGeo, edGeo]) => {
+    const LANGE = B.lange, BLOCS = B.blocs, NTA = B.ntas;
+    const lc = Object.fromEntries(LANGE.map(x => [x.name, x.color])), byB = Object.fromEntries(BLOCS.map(x => [x.b ?? x.bloc, x]));
+    BLOCS.forEach(x => x.b = x.bloc);
+    const ntaOf = f => NTA[f.properties.n], langeOf = f => ntaOf(f)?.l;
+
+    // ---- legends ----
+    document.getElementById("nyl-legend-l").innerHTML = "<ol>" + LANGE.map(x => `<li data-l="${esc(x.name)}" tabindex="0">
+      <span class="nyl-chip" style="background:${x.color}"></span><span class="nyl-name">${esc(x.name)}</span>
+      <span class="nyl-meta">${x.n_nta} neighbourhoods &middot; Harris 2024 ${x.harris}%</span></li>`).join("") + "</ol>";
+    document.getElementById("nyl-legend-b").innerHTML = "<ol>" + BLOCS.map(x => `<li data-b="${x.b}" tabindex="0">
+      <span class="nyl-swatch" style="background:${x.color};color:${ink(x.color)}">${x.b}</span><span class="nyl-name">${esc(x.name)}</span>
+      <span class="nyl-meta">${fmt(x.n)} EDs &middot; Harris 2024 ${x.harris}% &middot; ${x.shaded ? "shade of" : "colour of"}
+        <span class="nyl-chip xs" style="background:${lc[x.lange_base]}"></span>${esc(x.lange_base)}</span></li>`).join("") + "</ol>";
+
+    // ---- cross-tab: rows Lange (row shares), columns BBMM blocs ----
+    const colIdx = Object.fromEntries(B.xt_cols.map((b, i) => [b, i])), rowOf = Object.fromEntries(B.xt.map(r => [r.l, r.s]));
+    const blue = d3.interpolateRgb("#ffffff", "#2b5c8a");
+    let h = '<table><thead><tr><th></th>' + BLOCS.map(x => `<th data-b="${x.b}" title="${esc(x.name)}"><span class="nyl-swatch sm"
+      style="background:${x.color};color:${ink(x.color)}">${x.b}</span></th>`).join("") + "</tr></thead><tbody>";
+    LANGE.forEach(L => {
+      h += `<tr data-l="${esc(L.name)}"><th><span class="nyl-chip xs" style="background:${L.color}"></span>${esc(L.name)}</th>`;
+      BLOCS.forEach(x => { const s = rowOf[L.name][colIdx[x.b]];
+        h += `<td data-l="${esc(L.name)}" data-b="${x.b}" style="background:${blue(Math.min(1, s / 0.8))};color:${s > 0.45 ? "#fff" : "#222"}"
+          title="${esc(L.name)} → ${esc(x.name)}: ${Math.round(100 * s)}%">${s >= 0.05 ? Math.round(100 * s) : ""}</td>`; });
+      h += "</tr>";
+    });
+    document.getElementById("nyl-xt").innerHTML = h + "</tbody></table>";
+
+    // ---- maps: one projection fitted to the city, used for both ----
+    const W = 600, H = 600;
+    const path = d3.geoPath(d3.geoIdentity().reflectY(true).fitSize([W, H], ntaGeo));
+    const svgL = d3.select("#nyl-map-l").append("svg").attr("viewBox", `0 0 ${W} ${H}`);
+    const svgB = d3.select("#nyl-map-b").append("svg").attr("viewBox", `0 0 ${W} ${H}`);
+    const ntaL = svgL.append("g").selectAll("path").data(ntaGeo.features).join("path").attr("d", path).attr("class", "nyl-nta")
+      .attr("fill", f => lc[NTA[f.properties.i].l] ?? NA_FILL);
+    const edB = svgB.append("g").selectAll("path").data(edGeo.features).join("path").attr("d", path).attr("class", "nyl-ed")
+      .attr("fill", f => byB[f.properties.b]?.color ?? NA_FILL);
+    svgB.append("g").selectAll("path").data(ntaGeo.features).join("path").attr("d", path).attr("class", "nyl-ntaline");
+    const hotL = svgL.append("path").attr("class", "nyl-hot"), hotB = svgB.append("path").attr("class", "nyl-hot"),
+          hotB2 = svgB.append("path").attr("class", "nyl-hot thin");
+    const ntaFeat = Object.fromEntries(ntaGeo.features.map(f => [f.properties.i, f]));
+
+    const place = ev => { const r = tip.getBoundingClientRect(), x = ev.clientX + 14, y = ev.clientY + 14;
+      tip.style.left = (x + r.width > innerWidth - 8 ? ev.clientX - r.width - 14 : x) + "px";
+      tip.style.top = (y + r.height > innerHeight - 8 ? ev.clientY - r.height - 10 : y) + "px"; };
+    const lrow = l => l && l !== "N/A" ? `<div class="nyl-trow"><span class="nyl-chip sm" style="background:${lc[l]}"></span>${esc(l)}</div>`
+                                       : `<div class="nyl-trow nyl-dim">Lange: no bloc (N/A)</div>`;
+    const brow = (b, extra = "") => { const x = byB[b]; return x ? `<div class="nyl-trow"><span class="nyl-swatch xs" style="background:${x.color};
+      color:${ink(x.color)}">${x.b}</span>${esc(x.name)}${extra}</div>` : `<div class="nyl-trow nyl-dim">No BBMM bloc (no measure votes)</div>`; };
+    function showNta(f, ev) {
+      const a = NTA[f.properties.i];
+      hotL.attr("d", path(f)); hotB.attr("d", path(f)); hotB2.attr("d", null);
+      tip.innerHTML = `<b>${esc(a.name)}</b> <span class="nyl-dim">${esc(a.boro)}</span>${lrow(a.l)}` +
+        (a.mix.length ? `<div class="nyl-tsub">BBMM blocs here</div>` + a.mix.map(m => brow(m.b, ` <span class="nyl-dim">&nbsp;${Math.round(100 * m.s)}%</span>`)).join("") : "");
+      tip.hidden = false; place(ev);
+    }
+    function showEd(f, ev) {
+      const p = f.properties, a = ntaOf(f);
+      hotB2.attr("d", path(f)); hotB.attr("d", a ? path(ntaFeat[p.n]) : null); hotL.attr("d", a ? path(ntaFeat[p.n]) : null);
+      tip.innerHTML = `<b>${edLabel(p.id)}</b>${a ? ` <span class="nyl-dim">${esc(a.name)}</span>` : ""}${brow(p.b)}${lrow(a?.l)}` +
+        (p.h != null ? `<div class="nyl-tnum">Harris 2024 <b>${p.h}%</b>${p.b ? ` &middot; bloc probability <b>${Math.round(100 * p.p)}%</b>` : ""}</div>` : "");
+      tip.hidden = false; place(ev);
+    }
+    const clear = () => { hotL.attr("d", null); hotB.attr("d", null); hotB2.attr("d", null); tip.hidden = true; };
+    ntaL.on("pointermove click", (ev, f) => showNta(f, ev)); svgL.on("pointerleave", clear);
+    edB.on("pointermove click", (ev, f) => showEd(f, ev)); svgB.on("pointerleave", clear);
+
+    // ---- focus from legends and cross-tab ----
+    const DIM = 0.1;
+    function focus(l, b) {
+      ntaL.attr("opacity", f => { const a = NTA[f.properties.i];
+        if (l != null && b != null) return a.l === l ? Math.max(DIM, Math.min(1, 1.5 * (a.sh[b] ?? 0))) : DIM;
+        if (l != null) return a.l === l ? 1 : DIM;
+        if (b != null) return Math.max(DIM, Math.min(1, 1.5 * (a.sh[b] ?? 0)));
+        return 1; });
+      edB.attr("opacity", f => { const p = f.properties, ok = (l == null || langeOf(f) === l) && (b == null || p.b === b);
+        return l == null && b == null ? 1 : ok ? 1 : DIM; });
+      document.querySelectorAll("#nyl-xt tr[data-l]").forEach(tr => tr.classList.toggle("on", l != null && tr.dataset.l === l));
+      document.querySelectorAll("#nyl-xt [data-b]").forEach(c => c.classList.toggle("on", b != null && +c.dataset.b === b && (l == null || c.tagName === "TH")));
+    }
+    const bind = (el, on) => { el.addEventListener("pointerenter", on); el.addEventListener("focus", on);
+      el.addEventListener("pointerleave", () => focus()); el.addEventListener("blur", () => focus()); };
+    document.querySelectorAll("#nyl-legend-l li").forEach(li => bind(li, () => focus(li.dataset.l, null)));
+    document.querySelectorAll("#nyl-legend-b li").forEach(li => bind(li, () => focus(null, +li.dataset.b)));
+    document.querySelectorAll("#nyl-xt td").forEach(td => bind(td, () => focus(td.dataset.l, +td.dataset.b)));
+    document.querySelectorAll("#nyl-xt tbody th").forEach(th => bind(th, () => focus(th.parentNode.dataset.l, null)));
+    document.querySelectorAll("#nyl-xt thead th[data-b]").forEach(th => bind(th, () => focus(null, +th.dataset.b)));
+  });
+})();
+</script>
+<style>
+.nyl-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; align-items: start; margin: 1rem 0 1.5rem; }
+.nyl-head { font-size: 1.15rem; margin: 0 0 .5rem; border: 0; padding: 0; }
+.nyl-head span { font-weight: 400; color: #777; font-size: .9rem; margin-left: .4rem; }
+.nyl-map svg { display: block; width: 100%; height: auto; max-height: 78vh; }
+.nyl-nta { stroke: #fff; stroke-width: .5; transition: opacity .15s; }
+.nyl-ed { stroke: none; transition: opacity .15s; }
+.nyl-ntaline { fill: none; stroke: #fff; stroke-width: .45; pointer-events: none; }
+.nyl-hot { fill: none; stroke: #111; stroke-width: 2; pointer-events: none; }
+.nyl-hot.thin { stroke-width: 1.2; stroke: #000; }
+.nyl-legend { margin-top: 1rem; }
+.nyl-legend ol { list-style: none; padding: 0; margin: 0; }
+.nyl-legend li { display: grid; grid-template-columns: 1.7rem 1fr; column-gap: .55rem; padding: .22rem .35rem; margin-left: -.35rem; border-radius: 6px; cursor: default; }
+.nyl-legend li:hover, .nyl-legend li:focus-visible { background: #f2f1ee; outline: none; }
+.nyl-chip { grid-row: span 2; display: inline-block; width: 1.7rem; height: 1.7rem; border-radius: 4px; }
+.nyl-chip.sm { width: .8rem; height: .8rem; margin-right: .45rem; border-radius: 2px; }
+.nyl-chip.xs { width: .7rem; height: .7rem; margin: 0 .3rem 0 .25rem; border-radius: 2px; vertical-align: -1px; }
+.nyl-swatch { grid-row: span 2; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .78rem; }
+.nyl-swatch.sm { display: inline-flex; width: 1.5rem; height: 1.5rem; font-size: .7rem; border-width: 1px; }
+.nyl-swatch.xs { display: inline-flex; width: 1.15rem; height: 1.15rem; font-size: .62rem; margin-right: .4rem; border-width: 1px; flex: none; }
+.nyl-name { font-weight: 600; font-size: .92rem; line-height: 1.25; }
+.nyl-meta { font-size: .75rem; color: #666; }
+.nyl-xhead { margin-top: .5rem; }
+.nyl-xt { overflow-x: auto; }
+.nyl-xt table { border-collapse: separate; border-spacing: 2px; font-size: .8rem; }
+.nyl-xt th { font-weight: 600; text-align: left; white-space: nowrap; padding: 0 .5rem 0 0; }
+.nyl-xt thead th { text-align: center; padding: 0 0 .2rem; border-bottom: 2px solid transparent; }
+.nyl-xt td { width: 2.6rem; height: 1.75rem; text-align: center; border-radius: 3px; cursor: default; font-variant-numeric: tabular-nums; }
+.nyl-xt tr.on th { text-decoration: underline; }
+.nyl-xt tr.on td { box-shadow: inset 0 0 0 1px #111; }
+.nyl-xt td.on { box-shadow: inset 0 0 0 1px #111; }
+.nyl-xt thead th.on { border-bottom-color: #111; }
+.nyl-xt td:hover { outline: 2px solid #111; }
+.nyl-note { font-size: .78rem; color: #666; max-width: 60rem; margin-top: .8rem; }
+.nyl-tip { position: fixed; z-index: 50; pointer-events: none; background: #fff; border: 1px solid #bbb; border-radius: 5px; box-shadow: 0 2px 10px rgba(0,0,0,.15);
+           padding: .5rem .65rem; font-size: .82rem; max-width: 21rem; line-height: 1.4; }
+.nyl-trow { margin-top: .3rem; display: flex; align-items: center; }
+.nyl-tsub { margin-top: .4rem; font-size: .72rem; color: #777; text-transform: uppercase; letter-spacing: .04em; }
+.nyl-tnum { margin-top: .35rem; color: #444; }
+.nyl-dim { color: #888; font-weight: 400; }
+@media (max-width: 800px) { .nyl-wrap { grid-template-columns: 1fr; } }
+</style>
+```
