@@ -31,12 +31,11 @@ html-table-processing: none   # else Quarto parses the raw <table> and mangles t
     <tr><th>Blocs</th><th>Groups</th><th>Agreement<br>with Lange</th><th>30 ballot<br>measures</th><th>Harris<br>2024</th><th>Mamdani, primary<br>round 1</th><th>Mamdani,<br>general</th></tr>
   </thead>
   <tbody>
-    <tr><th>Lange, by neighbourhood</th><td>11</td><td>&mdash;</td><td>0.65</td><td>0.73</td><td><b>0.53</b></td><td>0.70</td></tr>
-    <tr><th>BBMM 2% blocs, by neighbourhood</th><td>13</td><td>0.34</td><td><b>0.73</b></td><td><b>0.78</b></td><td>0.48</td><td><b>0.72</b></td></tr>
+    <tr><th>Lange, by neighbourhood</th><td>11</td><td>&mdash;</td><td>0.65</td><td>0.73</td><td>0.53</td><td>0.70</td></tr>
+    <tr><th>BBMM 2% blocs, by neighbourhood</th><td>13</td><td>0.34</td><td>0.73</td><td>0.78</td><td>0.48</td><td>0.72</td></tr>
     <tr><th>BBMM 9 atlas blocs, by neighbourhood</th><td>9</td><td>0.34</td><td>0.72</td><td>0.75</td><td>0.33</td><td>0.68</td></tr>
-    <tr class="nyl-sep"><th>BBMM 2% blocs, by election district</th><td>13</td><td>0.26</td><td>0.87</td><td>0.89</td><td>0.60</td><td>0.84</td></tr>
+    <tr class="nyl-sep"><th>BBMM 2% blocs, by election district</th><td>13</td><td>0.26</td><td><b>0.87</b></td><td><b>0.89</b></td><td><b>0.60</b></td><td><b>0.84</b></td></tr>
     <tr class="nyl-ref"><th>11 bands of Harris 2024 share, by neighbourhood</th><td>11</td><td>0.19</td><td>0.53</td><td>0.86</td><td>0.12</td><td>0.60</td></tr>
-    <tr class="nyl-ref"><th>Every neighbourhood on its own</th><td>197</td><td></td><td>0.82</td><td>0.87</td><td>0.71</td><td>0.82</td></tr>
   </tbody>
 </table>
 </div>
@@ -45,7 +44,7 @@ html-table-processing: none   # else Quarto parses the raw <table> and mangles t
 for (R&sup2;, weighted by ballots): 1 means every district votes exactly like the rest of its bloc, 0 means the blocs tell you
 nothing. &ldquo;By neighbourhood&rdquo; rows give every district its neighbourhood&rsquo;s bloc (for the BBMM, the bloc
 holding most of the neighbourhood&rsquo;s ballots), so the first three rows compare like with like at Lange&rsquo;s
-resolution; bold marks the best of those three.</p>
+resolution. Bold marks the highest value in each column.</p>
 <p>The BBMM blocs are estimated from the 30 ballot measures, so that column favours them; Harris 2024 and the two 2025 mayoral
 races are not used by the model. On ballot measures Lange&rsquo;s blocs do only a little better than sorting neighbourhoods
 by how Democratic they are, while the BBMM blocs do better on all 30. On the 2025 primary Lange&rsquo;s blocs are ahead at
