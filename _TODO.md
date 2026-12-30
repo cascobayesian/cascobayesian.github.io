@@ -1,6 +1,6 @@
 # Website to-do
 
-- [ ] Put up the Brunswick rent registry (Outreach; the map is currently not linked)
+- [x] Put up the Brunswick rent registry (Outreach; the map is currently not linked)
 - [ ] Do the rent control redo (Outreach)
 - [ ] Bibliography for rent control (Outreach)
 - [ ] Put up Evictions in Boston (Outreach)

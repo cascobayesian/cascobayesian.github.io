@@ -1,19 +1,18 @@
 ---
-title: "Outreach & activism"
-subtitle: "Statistics for Housing Justice"
+title: "Statistics for Housing Justice"
 toc: true
 toc-location: right
 ---
 
 ## Data and surveillance
 
-As we confront increasing American authoritarianism and its data-based implementation, I believe it a moral requirement for quantitative scholars that we challenge ourselves to do the difficult work of re-imagining our disciplines freed from their associations with the surveillance state. The [Just Mathematics Collective](https://www.justmathematicscollective.net/) provides some much needed initiative in that direction.
+As we confront increasing American authoritarianism and its data-based implementation, I believe we quantitative scholars have a moral obligation to challenge ourselves to do the difficult work of re-imagining our disciplines freed from their associations with the surveillance state. The [Just Mathematics Collective](https://www.justmathematicscollective.net/) provides some much-needed initiative in that direction.
 
 ## Rent control in Portland
 
-Together with [Ethan Strimling](https://www.pressherald.com/2024/06/27/jury-rules-former-portland-mayor-strimling-was-illegally-evicted-for-involvement-in-tenants-union/) and our attorneys, I drafted the original version of Portland, Maine's rent control ordinance. My work has been highlighted in the [local press](https://www.bangordailynews.com/2017/10/24/news/portland-landlords-tenants-face-off-over-ballot-measure-to-stem-rent-hikes/), [Next City](https://nextcity.org/urbanist-news/portland-maine-debates-rejects-rent-control), [Shelterforce](https://shelterforce.org/2022/11/28/how-portland-maine-passed-rent-control/), [Jacobin](https://jacobin.com/2020/11/portland-maine-working-class-referendum-people-first-portland-2020-election), and [the Nation](https://www.thenation.com/article/politics/portland-maine-tenant-organizing/).
+Together with [Ethan Strimling](https://www.pressherald.com/2024/06/27/jury-rules-former-portland-mayor-strimling-was-illegally-evicted-for-involvement-in-tenants-union/) and our attorneys, I drafted the original version of Portland, Maine's rent control ordinance. My work has been highlighted in the [local press](https://www.bangordailynews.com/2017/10/24/news/portland-landlords-tenants-face-off-over-ballot-measure-to-stem-rent-hikes/), [Next City](https://nextcity.org/urbanist-news/portland-maine-debates-rejects-rent-control), [Shelterforce](https://shelterforce.org/2022/11/28/how-portland-maine-passed-rent-control/), [Jacobin](https://jacobin.com/2020/10/portland-maine-people-first-referenda), and [the Nation](https://www.thenation.com/article/politics/portland-maine-tenant-organizing/).
 
-Portland, Maine's rent control ordinance specifies that all rental units in the city must be registered, recording the qualities of the units including rent. I mapped all of the filing from the start of the ordinance to most recent year (2021-2025), and produced two tools for renters: a [lookup tool](files/portland-rent-map/check.html) to see if their rent appears to be in compliance with the rent control ordinance; and a [map of all of the units in the city](files/portland-rent-map/index.html), including filters for short-term rentals, various levels of compliance, and other features.
+The ordinance requires every rental unit in the city to be registered, recording the qualities of the unit including its rent. I mapped every filing from the start of the ordinance to the most recent year (2021–2025), and produced two tools for renters: a [lookup tool](files/portland-rent-map/check.html) to see if their rent appears to be in compliance with the rent control ordinance; and a [map of all of the units in the city](files/portland-rent-map/index.html), including filters for short-term rentals, various levels of compliance, and other features. A [fuller write-up](outreach/portland-rent-control.qmd) explains both tools.
 
 ```{=html}
 <a class="map-link" href="files/portland-rent-map/index.html" target="_blank" rel="noopener">
@@ -22,7 +21,9 @@ Portland, Maine's rent control ordinance specifies that all rental units in the 
 </a>
 ```
 
-## Brunswick rent registry
+## Housing in Brunswick
+
+### Rent registry
 
 Brunswick has no rent registry, so I built one: the town's rental housing, unit by unit, from the assessor's records, with current rents estimated from Census data and asking rents from Zillow listings. The [report](files/brunswick_housing_report.pdf) covers housing units, rentals and short-term rentals.
 
@@ -33,7 +34,7 @@ Brunswick has no rent registry, so I built one: the town's rental housing, unit 
 </a>
 ```
 
-## Brunswick Short-term Rentals
+### Short-term rentals
 
 Brunswick is in a rental crisis. Short-term rentals (STR) are taking nearly all of the vacancies in Brunswick, keeping upward pressure on rents. Here, I break down how bad the crisis is and how easily the town could stop it:
 
@@ -46,6 +47,6 @@ Brunswick is in a rental crisis. Short-term rentals (STR) are taking nearly all 
 
 The slides (October 2026) cover renters, vacancy rates and short-term rentals; they are also available as a [PDF](files/brunswick-housing/brunswick_housing_slides_v2.pdf). One commented [R script](files/brunswick-housing/brunswick_housing_analysis.R) makes every figure and table in them.
 
-## PMP
+## Prison Mathematics Project
 
 I am a huge fan of the [Prison Mathematics Project](https://prisonmathproject.org/). If you can, please consider joining or [donating](https://prisonmathproject.org/donate).
