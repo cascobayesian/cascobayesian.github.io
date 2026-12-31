@@ -28,6 +28,8 @@
     wrap.append(base, over, tip); host.append(wrap);
 
     const nr = d.rn.length, nc = d.nc, blocIx = new Map(d.blocs.map((b, i) => [b.b, i]));
+    // a bloc's colour: the panel's hi-contrast one when switched on (atlas_contrast.js), else the fused one
+    const panel = host.closest(".atlas-panel"), colOf = b => (panel && panel._hc && panel._hc[b.b]) || b.c;
     // one pixel per cell, stretched into place
     const cells = document.createElement("canvas"); cells.width = nc; cells.height = nr;
     const cx = cells.getContext("2d"), im = cx.createImageData(nc, nr);
@@ -56,8 +58,8 @@
       for (const g of groups) {
         ctx.drawImage(cells, 0, g.r0, nc, g.n, 0, g.y, hw, g.h);
         const b = d.blocs[blocIx.get(g.b)];
-        ctx.fillStyle = b.c; ctx.fillRect(hw + BAR_GAP, g.y, BAR, g.h);
-        if (g.h >= 13) { ctx.fillStyle = ink(b.c); ctx.fillText(String(b.b), hw + BAR_GAP + BAR / 2, g.y + g.h / 2 + 0.5); }
+        ctx.fillStyle = colOf(b); ctx.fillRect(hw + BAR_GAP, g.y, BAR, g.h);
+        if (g.h >= 13) { ctx.fillStyle = ink(colOf(b)); ctx.fillText(String(b.b), hw + BAR_GAP + BAR / 2, g.y + g.h / 2 + 0.5); }
       }
       draw(pinned);
     }
@@ -90,7 +92,7 @@
       tip.innerHTML =
         `<p class="q">${esc(q.l)}</p>` + (q.d ? `<p class="qd">${esc(q.d)}</p>` : "") +
         `<table><tr><th>${esc(d.rn[h.r])}</th><td>${pct(unitV)}${unitV >= 0 ? " " + word : ""}</td></tr>` +
-        `<tr><th><span class="sw" style="background:${b.c};color:${ink(b.c)}">${b.b}</span>${esc(b.nm)} average</th><td>${pct(b.a[h.c])}</td></tr>` +
+        `<tr><th><span class="sw" style="background:${colOf(b)};color:${ink(colOf(b))}">${b.b}</span>${esc(b.nm)} average</th><td>${pct(b.a[h.c])}</td></tr>` +
         `<tr><th>${esc(d.place)} average</th><td>${pct(d.all[h.c])}</td></tr></table>` +
         (pinned ? `<p class="pin">Pinned. Click again to move or release it.</p>` : "");
       tip.hidden = false;
@@ -116,6 +118,7 @@
       if (!pinned && e.pointerType === "touch") { draw(null); show(null); }
     });
     let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => { layout(); if (pinned) show(pinned, pinned.x, pinned.y); }, 60); }).observe(host);
+    if (panel) panel.addEventListener("atlas-recolor", () => { layout(); if (pinned) show(pinned, pinned.x, pinned.y); });
     layout();
   }
 

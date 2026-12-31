@@ -220,4 +220,5 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 <script src="../files/atlas/bloc_profiles.js"></script>
 <script src="../files/atlas/atlas_heatmap.js"></script>
+<script src="../files/atlas/atlas_contrast.js"></script>
 ```

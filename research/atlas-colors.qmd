@@ -25,6 +25,8 @@ Every bloc starts on the top ramp, by its Trump 2024 two-party share; the Asian 
 
 Bloc names and numbers are each fit's own: bloc 1 in one place has nothing to do with bloc 1 in another.
 
+Because this scale is about comparing places, blocs within one place can look alike: Maine's blocs, for instance, are mostly shades of red. The **Hi-contrast** button beside each place's name gives every bloc there a clearly different color instead, from ColorBrewer's Set3 palette (with darker versions of its twelve colors for places with more blocs). The colors are assigned so that blocs that touch on the map, or sit close together in the PCA, get the most different ones. Hi-contrast colors mean nothing from one place to the next.
+
 [&larr; Back to the atlas](atlas.qmd) &middot; [City atlas](atlas-cities.qmd)
 
 :::
