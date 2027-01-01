@@ -40,6 +40,8 @@ search: false
 .atlas-panel-head h2 { margin: 0; border: 0; }
 .atlas-close { background: none; border: 0; font-size: 1.8rem; line-height: 1; cursor: pointer; color: #555; }
 .atlas-panel-sub { color: #555; margin: .25rem 0 1rem; }
+.atlas-panel-sub:has(+ .atlas-panel-note) { margin-bottom: .25rem; }
+.atlas-panel-note { font-size: .85rem; font-style: italic; }
 .atlas-panel-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; align-items: start; }
 .atlas-panel-grid figure { margin: 0; }
 .atlas-panel-grid img { width: 100%; height: auto; }
